@@ -1,0 +1,105 @@
+# Institut fürs Nichts – Instagram-Autopilot für @institutfursnichts
+# Läuft kostenlos auf GitHub Actions (öffentliches Repo). Keine Abos, keine Fremddienste
+# außer der offiziellen Instagram-API. Betrifft ausschließlich @institutfursnichts.
+name: Nichts-Autopilot
+
+on:
+  schedule:
+    - cron: "20 * * * *"    # stündlich: fällige Beiträge veröffentlichen
+    - cron: "40 2 * * *"    # täglich: Zugang verlängern, Kennzahlen, Medien-Nachschub
+  workflow_dispatch:
+    inputs:
+      aufgabe:
+        description: "veroeffentlichen | wartung | beides"
+        default: "beides"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: nichts-autopilot
+  cancel-in-progress: false
+
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      WARTUNG: ${{ github.event.schedule == '40 2 * * *' || inputs.aufgabe == 'wartung' || inputs.aufgabe == 'beides' }}
+      POSTEN: ${{ github.event.schedule == '20 * * * *' || inputs.aufgabe == 'veroeffentlichen' || inputs.aufgabe == 'beides' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zugang verlängern
+        if: env.WARTUNG == 'true' && env.IG_TOKEN != ''
+        env:
+          SECRET_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          cd social/autopilot
+          python token_erneuern.py
+          if [ -n "$SECRET_PAT" ] && [ -f "$RUNNER_TEMP/neuer_token.txt" ]; then
+            GH_TOKEN="$SECRET_PAT" gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/neuer_token.txt"
+            echo "IG_TOKEN aktualisiert"
+          else
+            echo "::warning::GH_PAT fehlt – Zugang wird nicht automatisch gespeichert (läuft nach 60 Tagen ab)."
+          fi
+          rm -f "$RUNNER_TEMP/neuer_token.txt"
+
+      - name: Medien-Nachschub rendern
+        if: env.WARTUNG == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+          cd social/autopilot
+          python rendern.py --bis "$(date -d '+45 days' +%F)"
+
+      - name: Fällige Beiträge veröffentlichen
+        id: posten
+        if: env.POSTEN == 'true'
+        run: |
+          cd social/autopilot
+          python veroeffentlichen.py
+
+      - name: Kennzahlen und Bericht
+        if: env.WARTUNG == 'true' && env.IG_TOKEN != ''
+        run: |
+          cd social/autopilot
+          python auswerten.py
+
+      - name: Ergebnisse speichern
+        if: always()
+        run: |
+          git config user.name "nichts-autopilot"
+          git config user.email "nichts-autopilot@users.noreply.github.com"
+          git add social/autopilot/daten social/medien || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Autopilot: Stand $(date -u +%F' '%H:%M)"
+            git pull --rebase --autostash && git push
+          fi
+
+      - name: Fehler melden
+        if: failure()
+        run: |
+          TITEL="Nichts-Autopilot: Störung"
+          NR=$(gh issue list --state open --search "$TITEL in:title" --json number --jq '.[0].number')
+          TEXT="Lauf fehlgeschlagen: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          Häufigste Ursachen: Zugang (IG_TOKEN) fehlt oder abgelaufen, Mediendatei nicht erreichbar.
+          Anleitung: social/autopilot/EINRICHTUNG.md"
+          if [ -z "$NR" ]; then
+            gh issue create --title "$TITEL" --body "$TEXT"
+          elif [ "$(date -u +%H)" = "02" ]; then
+            gh issue comment "$NR" --body "$TEXT"
+          fi
+
+      - name: Störung schließen, wenn wieder alles läuft
+        if: success()
+        run: |
+          NR=$(gh issue list --state open --search "Nichts-Autopilot: Störung in:title" --json number --jq '.[0].number')
+          if [ -n "$NR" ]; then gh issue close "$NR" --comment "Läuft wieder: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
