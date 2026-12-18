@@ -2,6 +2,10 @@
 
 **Wir machen nichts. Aber richtig.**
 
+[![Andere versprechen dir finanziellen Erfolg. Wir versprechen dir nichts. Und halten unser Versprechen.](nichts-redaktion/assets/og.png)](https://keschflow.github.io/Nichts_Institut/#bescheid)
+
+👉 **[Kostenlosen Nichtstun-Bescheid holen](https://keschflow.github.io/Nichts_Institut/#bescheid)**
+
 **Erster Vorsitzender:** Genosse ERICH
 
 Ein Satireprojekt von **Kesch**. Für alle, die schon genug zu tun haben – und endlich eine Stelle brauchen, die ihre Untätigkeit ordnungsgemäß nicht bearbeitet.
