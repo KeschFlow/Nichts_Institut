@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4efdf">
 <meta name="description" content="Wir produzieren nichts. Wir versprechen nichts. Endlich ein Institut, das hält, was es nicht verspricht.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Institut fürs Nichts – Dein Nichtstun wird amtlich.">
+<meta property="og:description" content="Was bleibt heute liegen? Hol dir deinen kostenlosen, satirischen Nichtstun-Bescheid und teile ihn.">
+<meta property="og:url" content="https://keschflow.github.io/Nichts_Institut/">
+<meta name="twitter:card" content="summary">
 <title>Institut fürs Nichts</title>
 
 <style>
@@ -56,10 +61,10 @@
 <h1><span>Wir machen</span><span>nichts.</span><span>Aber richtig.</span></h1>
 <p class="lead">Keine Revolution. Kein Coaching. Kein „Geheimnis zum Erfolg“. Endlich ein Projekt, das hält, was es nicht verspricht.</p>
 <div class="actions">
-<a class="btn" href="#unterstuetzen">Dieses Nichtstun unterstützen ↗</a>
+<a class="btn" href="#bescheid">Kostenlosen Nichtstun-Bescheid holen ↗</a>
 <button class="btn light" id="share">Jemandem zumuten ↗</button>
 </div>
-<p class="mono">Euer Invest. Unsere Rendite.</p>
+<p class="mono"><a href="#unterstuetzen">Euer Invest. Unsere Rendite. · Freiwillig unterstützen ↗</a></p>
 <p class="mono">Nur wer nichts wagt, kann auch nichts gewinnen.</p>
 </div>
 <div class="art" aria-label="Null als Symbol des Nichtstuns">
@@ -74,6 +79,50 @@
 <div class="stat"><strong>0</strong><small class="mono">Probleme gelöst</small></div>
 <div class="stat"><strong>100 %</strong><small class="mono">Kein Witz. Oder siehst du hier jemanden lachen?</small></div>
 </div>
+
+<section class="experience" id="bescheid" aria-labelledby="bescheid-heading">
+<div class="experience-head">
+<div>
+<span class="mono">Der amtliche Grund, morgen wiederzukommen</span>
+<h2 id="bescheid-heading" style="margin-top:15px">Dein Nichtstun.<br>Jetzt aktenkundig.</h2>
+</div>
+<span class="mono" id="day-label"></span>
+</div>
+<p>Was bleibt heute liegen? Wir genehmigen es mit maximalem Verwaltungsaufwand.</p>
+
+<label class="topic-label" for="topic">Heute vertage ich …</label>
+<input class="topic" id="topic" maxlength="80" placeholder="Zum Beispiel: den Abwasch" autocomplete="off">
+
+<!-- Schnellauswahl-Chips für Schreibfaule -->
+<div class="chips" aria-label="Schnellauswahl für Schreibfaule">
+<button class="chip" data-topic="den Abwasch">+ Abwasch</button>
+<button class="chip" data-topic="E-Mails beantworten">+ E-Mails</button>
+<button class="chip" data-topic="die Steuererklärung">+ Steuer</button>
+<button class="chip" data-topic="Sport machen">+ Sport</button>
+<button class="chip" data-topic="wichtige Lebensentscheidungen">+ Entscheidungen</button>
+<button class="chip" data-topic="einfach alles">+ Einfach alles</button>
+</div>
+
+<div class="actions">
+<button class="btn" id="issue">Nichtstun beantragen ↗</button>
+</div>
+
+<div class="paper-card" id="certificate" aria-live="polite">
+<span class="mono" id="case-number">Musterbescheid · noch kein Antrag</span>
+<h3 id="case-heading">Dein Antrag fehlt.<br>Wir verstehen das.</h3>
+<p id="case-topic">Nichtstun beginnt mit dem ersten nicht gemachten Schritt.</p>
+<p id="case-body">Trag etwas ein oder lass es leer. Auch Leerlauf hat bei uns einen Sachbearbeiter.</p>
+<span class="stamp" id="case-stamp">VORLÄUFIG NICHT BEARBEITET</span>
+</div>
+
+<div class="actions">
+<button class="btn light" id="share-case" disabled>Bescheid jemandem zumuten ↗</button>
+<button class="btn light" id="download-case" disabled>Bescheid als Bild herunterladen ↓</button>
+</div>
+<p class="level" id="level">Deine Verwaltungsstufe: Antragsteller · 0 Bescheide auf diesem Gerät.</p>
+<p class="daynote">Jeder weitere Antrag macht die Verwaltung absurder. Jeden Tag wartet ein anderer Amtsspruch. Kostenlos, unabhängig von einer Unterstützung. Deine Eingabe wird lokal verarbeitet. Beim Teilen gibst du den Bescheid selbst weiter.</p>
+<p class="daynote"><a href="#unterstuetzen">Hat dich der Bescheid zum Lachen gebracht? Nichts freiwillig unterstützen ↗</a></p>
+</section>
 
 <section class="section">
 <div>
@@ -125,48 +174,7 @@
 </div>
 <img src="./nichts-redaktion/assets/musterbescheid.svg" alt="Fiktiver vergilbter VEB-Bescheid mit Nichtstun-Kontrollheft und rotem Stempel" loading="lazy" width="900" height="1160">
 </section>
-<section class="experience" aria-labelledby="bescheid-heading">
-<div class="experience-head">
-<div>
-<span class="mono">Der amtliche Grund, morgen wiederzukommen</span>
-<h2 id="bescheid-heading" style="margin-top:15px">Dein Nichtstun.<br>Jetzt aktenkundig.</h2>
-</div>
-<span class="mono" id="day-label"></span>
-</div>
-<p>Was bleibt heute liegen? Wir genehmigen es mit maximalem Verwaltungsaufwand.</p>
 
-<label class="topic-label" for="topic">Heute vertage ich …</label>
-<input class="topic" id="topic" maxlength="80" placeholder="Zum Beispiel: den Abwasch" autocomplete="off">
-
-<!-- Schnellauswahl-Chips für Schreibfaule -->
-<div class="chips" aria-label="Schnellauswahl für Schreibfaule">
-<button class="chip" data-topic="den Abwasch">+ Abwasch</button>
-<button class="chip" data-topic="E-Mails beantworten">+ E-Mails</button>
-<button class="chip" data-topic="die Steuererklärung">+ Steuer</button>
-<button class="chip" data-topic="Sport machen">+ Sport</button>
-<button class="chip" data-topic="wichtige Lebensentscheidungen">+ Entscheidungen</button>
-<button class="chip" data-topic="einfach alles">+ Einfach alles</button>
-</div>
-
-<div class="actions">
-<button class="btn" id="issue">Nichtstun beantragen ↗</button>
-</div>
-
-<div class="paper-card" id="certificate" aria-live="polite">
-<span class="mono" id="case-number">Musterbescheid · noch kein Antrag</span>
-<h3 id="case-heading">Dein Antrag fehlt.<br>Wir verstehen das.</h3>
-<p id="case-topic">Nichtstun beginnt mit dem ersten nicht gemachten Schritt.</p>
-<p id="case-body">Trag etwas ein oder lass es leer. Auch Leerlauf hat bei uns einen Sachbearbeiter.</p>
-<span class="stamp" id="case-stamp">VORLÄUFIG NICHT BEARBEITET</span>
-</div>
-
-<div class="actions">
-<button class="btn light" id="share-case" disabled>Bescheid jemandem zumuten ↗</button>
-<button class="btn light" id="download-case" disabled>Bescheid als Bild herunterladen ↓</button>
-</div>
-<p class="level" id="level">Deine Verwaltungsstufe: Antragsteller · 0 Bescheide auf diesem Gerät.</p>
-<p class="daynote">Jeder weitere Antrag macht die Verwaltung absurder. Jeden Tag wartet ein anderer Amtsspruch. Kostenlos, unabhängig von einer Unterstützung. Deine Eingabe wird lokal verarbeitet. Beim Teilen gibst du den Bescheid selbst weiter.</p>
-</section>
 
 <section class="section" id="unterstuetzen">
 <div>
@@ -217,6 +225,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const certificateUrl=new URL("#bescheid",document.querySelector('link[rel="canonical"]').href).href;
 const replies=['Danke. Dein Geld wird ab sofort fachgerecht nicht bearbeitet.','Deine Unterstützung wurde zur Kenntnis genommen. Weitere Maßnahmen sind nicht vorgesehen.','Du hast freiwillig bezahlt. Wir respektieren deine fragwürdige Entscheidung.','Unser Einsatz bleibt unverändert bei null. Danke für dein Verständnis.','Vielen Dank. Die Abteilung für Dankbarkeit befindet sich im Feierabend.'];
 let i=0;
 const toast=document.getElementById('toast');
@@ -231,7 +240,7 @@ document.querySelectorAll('.amount').forEach(b=>b.onclick=()=>{
 });
 
 document.getElementById('share').onclick=async()=>{
-  const data={title:'Institut fürs Nichts',text:'Endlich ein Projekt, das hält, was es nicht verspricht: Es macht nichts.',url:location.href};
+  const data={title:'Institut fürs Nichts',text:'Was bleibt bei dir heute liegen? Lass dir das Nichtstun amtlich genehmigen. Kostenlos und völlig sinnlos.',url:certificateUrl};
   try{
     if(navigator.share){await navigator.share(data)}
     else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url);tell('Link kopiert. Verbreitung zählt nicht als Arbeit.')}
@@ -332,7 +341,7 @@ function caseBlob(){
     x.fillText('BEARBEITUNG ERFOLGREICH VERMIEDEN',92,888);
     x.font='23px Arial';
     x.fillText('Satire. Kein amtliches Dokument.',65,976);
-    x.fillText('VEB Kombinat der LPG des Nichts',65,1014);
+    x.fillText('keschflow.github.io/Nichts_Institut/',65,1014);
     c.toBlob(resolve,'image/png')
   })
 }
@@ -354,11 +363,11 @@ document.getElementById('share-case').onclick=async()=>{
     const blob=await caseBlob();
     const file=blob?new File([blob],currentCase.number+'.png',{type:'image/png'}):null;
     if(file&&navigator.canShare?.({files:[file]})){
-      await navigator.share({files:[file],title:'Mein Nichtstun-Bescheid',text:text+' '+location.href})
+      await navigator.share({files:[file],title:'Mein Nichtstun-Bescheid',text:text+' '+certificateUrl})
     }else if(navigator.share){
-      await navigator.share({title:'Mein Nichtstun-Bescheid',text,url:location.href})
+      await navigator.share({title:'Mein Nichtstun-Bescheid',text,url:certificateUrl})
     }else if(navigator.clipboard){
-      await navigator.clipboard.writeText(text+' '+location.href);
+      await navigator.clipboard.writeText(text+' '+certificateUrl);
       tell('Bescheidtext und Link kopiert.')
     }else tell('Nutze den Bilddownload und teile den Bescheid.')
   }catch(e){if(e.name!=='AbortError')tell('Teilen ging nicht. Nutze den Bilddownload.')}
@@ -392,7 +401,7 @@ document.getElementById('ruhe-tag').onclick=()=>{const a=ruheTage(),today=berlin
 document.getElementById('ruhe-download').onclick=()=>{
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#dfc7a1';x.fillRect(0,0,1080,1350);x.strokeStyle='#705b43';x.lineWidth=4;x.strokeRect(35,35,1010,1280);x.fillStyle='#29241d';x.font='bold 44px Courier New';x.fillText('VEB KOMBINAT DER LPG DES NICHTS',65,115);x.font='25px Courier New';x.fillText('Erster Vorsitzender: Genosse ERICH',65,163);x.beginPath();x.moveTo(65,190);x.lineTo(1015,190);x.stroke();x.font='bold 43px Courier New';x.fillText('NICHTSTUN-KONTROLLHEFT',65,280);x.font='27px Courier New';x.fillText('30 Tage planmaessiges Nichtstun',65,340);
  const n=ruheTage().length;for(let i=0;i<30;i++){const col=i%6,row=Math.floor(i/6),px=65+col*159,py=410+row*125;x.strokeStyle='#705b43';x.lineWidth=2;x.strokeRect(px,py,145,108);x.fillStyle='#29241d';x.font='24px Courier New';x.fillText(String(i+1).padStart(2,'0'),px+12,py+32);if(i<n){x.strokeStyle='#264875';x.lineWidth=6;x.beginPath();x.moveTo(px+33,py+42);x.lineTo(px+114,py+91);x.moveTo(px+114,py+42);x.lineTo(px+33,py+91);x.stroke()}}
- x.save();x.translate(590,1160);x.rotate(-.06);x.strokeStyle='#982c29';x.lineWidth=7;x.strokeRect(-225,-53,450,106);x.fillStyle='#982c29';x.font='bold 38px Courier New';x.fillText(n===30?'SOLL ERFUELLT':'IN BEARBEITUNG',-198,14);x.restore();x.fillStyle='#29241d';x.font='20px Courier New';x.fillText('FIKTIVE SATIREBEHOERDE - KEIN AMTLICHES DOKUMENT',65,1300);
+ x.save();x.translate(590,1160);x.rotate(-.06);x.strokeStyle='#982c29';x.lineWidth=7;x.strokeRect(-225,-53,450,106);x.fillStyle='#982c29';x.font='bold 38px Courier New';x.fillText(n===30?'SOLL ERFUELLT':'IN BEARBEITUNG',-198,14);x.restore();x.fillStyle='#29241d';x.font='20px Courier New';x.fillText('keschflow.github.io/Nichts_Institut/',65,1268);x.fillText('FIKTIVE SATIREBEHOERDE - KEIN AMTLICHES DOKUMENT',65,1300);
  c.toBlob(blob=>{if(!blob){tell('Bild konnte nicht erstellt werden.');return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Nichtstun-Kontrollheft.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png');
 };
 </script>
