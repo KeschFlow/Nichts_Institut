@@ -27,7 +27,11 @@ jobs:
     timeout-minutes: 30
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      STRIPE_READ_KEY: ${{ secrets.STRIPE_READ_KEY }}
       GH_TOKEN: ${{ github.token }}
+      HAT_IG_TOKEN: ${{ secrets.IG_TOKEN != '' && '1' || '0' }}
+      HAT_GH_PAT: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+      HAT_STRIPE: ${{ secrets.STRIPE_READ_KEY != '' && '1' || '0' }}
       WARTUNG: ${{ github.event.schedule == '40 2 * * *' || inputs.aufgabe == 'wartung' || inputs.aufgabe == 'beides' }}
       POSTEN: ${{ github.event.schedule == '20 * * * *' || inputs.aufgabe == 'veroeffentlichen' || inputs.aufgabe == 'beides' }}
     steps:
@@ -60,9 +64,13 @@ jobs:
           cd social/autopilot
           python rendern.py --bis "$(date -d '+45 days' +%F)"
 
+      - name: Zugang fehlt (kein Fehler)
+        if: env.POSTEN == 'true' && env.IG_TOKEN == ''
+        run: echo "::notice::IG_TOKEN fehlt – Veröffentlichen übersprungen. Siehe social/autopilot/AKTIVIERUNG.md"
+
       - name: Fällige Beiträge veröffentlichen
         id: posten
-        if: env.POSTEN == 'true'
+        if: env.POSTEN == 'true' && env.IG_TOKEN != ''
         run: |
           cd social/autopilot
           python veroeffentlichen.py
@@ -72,6 +80,21 @@ jobs:
         run: |
           cd social/autopilot
           python auswerten.py
+
+      - name: Stripe-Kennzahlen (Kauf-Klicks, Verkäufe, Unterstützungen)
+        if: env.WARTUNG == 'true' && env.STRIPE_READ_KEY != ''
+        run: |
+          cd social/autopilot
+          python stripe_kennzahlen.py
+
+      - name: Status für die Kontrollseite
+        if: always() && (env.WARTUNG == 'true' || env.IG_TOKEN != '')
+        env:
+          LAUF_ERGEBNIS: ${{ job.status }}
+          LAUF_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          cd social/autopilot
+          python status_bauen.py
 
       - name: Ergebnisse speichern
         if: always()

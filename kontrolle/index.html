@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kontrollstelle – Institut fürs Nichts</title>
+<style>
+:root{--paper:#d1cfc7;--ink:#24231f;--red:#982c29;--ok:#3d6b21;--card:#f3efe1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Courier New',monospace}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+section{background:var(--card);border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink);padding:16px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{border:1px solid var(--ink);padding:10px;background:#fff9ec}.kpi b{display:block;font-size:26px}.kpi small{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.ok{color:var(--ok);font-weight:700}.nein{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #24231f33;padding:6px 4px;text-align:left;vertical-align:top}
+a{color:inherit}.btn{font:inherit;font-size:12px;border:1px solid var(--ink);background:var(--ink);color:var(--card);padding:5px 9px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.l{background:transparent;color:var(--ink)}.hint{font-size:12px;opacity:.8}.stempel{display:inline-block;border:3px double var(--red);color:var(--red);padding:4px 10px;transform:rotate(-3deg);font-weight:700}
+#fehler{display:none;background:#fff;border:2px solid var(--red);padding:12px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Kontrollstelle</h1><div>Institut fürs Nichts · @institutfursnichts</div></div>
+<div class="hint">Stand: <span id="erzeugt">–</span><br><span class="stempel">ÖFFENTLICH EINSEHBAR</span></div>
+</header>
+<div id="fehler"></div>
+
+<section><h2>1 · Systemstatus</h2>
+<table id="zugaenge"></table>
+<p class="hint">Letzte Läufe des Autopiloten:</p><table id="laeufe"></table>
+</section>
+
+<div class="grid">
+<section><h2>2 · Verkäufe (Stripe)</h2><div class="kpis" id="stripe"></div><p class="hint" id="stripe-hinweis"></p><table id="quellen"></table></section>
+<section><h2>3 · Instagram</h2><div class="kpis" id="ig"></div><table id="top"></table></section>
+</div>
+
+<section><h2>4 · Beitragsvorrat</h2><div class="kpis" id="vorrat"></div><p class="hint" id="nachweis"></p></section>
+
+<section><h2>5 · Nächste Beiträge · Handbetrieb</h2>
+<p class="hint">Fällt der Autopilot aus, lassen sich diese Beiträge kostenlos in der Instagram-App (Beitrag → Erweiterte Einstellungen → Planen) oder in der Meta Business Suite von Hand einplanen: Datei laden, Text kopieren, Termin setzen. Das Aktenzeichen im Text verhindert, dass der Autopilot später doppelt postet.</p>
+<table id="naechste"></table>
+</section>
+<p class="hint">Daten: <code>social/autopilot/daten/status.json</code> · wird vom Nichts-Autopiloten (GitHub Actions) täglich und nach jeder Veröffentlichung erneuert. Kosten: 0 €.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const eur=c=>(c/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kpi=(w,t)=>`<div class="kpi"><b>${esc(w)}</b><small>${esc(t)}</small></div>`;
+const ja=(b,t,f)=>b?`<span class="ok">✔ ${t}</span>`:`<span class="nein">✖ ${f}</span>`;
+fetch('../social/autopilot/daten/status.json?'+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ $('erzeugt').textContent=new Date(d.erzeugt).toLocaleString('de-DE');
+ const z=d.zugaenge;
+ $('zugaenge').innerHTML=`<tr><td>Instagram-Zugang (IG_TOKEN)</td><td>${ja(z.instagram,'hinterlegt – Autopilot veröffentlicht','fehlt – Veröffentlichen läuft über Supermetrics bis 30.12. bzw. Handbetrieb')}</td></tr>
+ <tr><td>Selbstverlängerung (GH_PAT)</td><td>${ja(z.selbstverlaengerung,'hinterlegt','fehlt – Instagram-Zugang liefe nach 60 Tagen ab')}</td></tr>
+ <tr><td>Stripe-Kennzahlen (STRIPE_READ_KEY)</td><td>${ja(z.stripe,'hinterlegt – täglich aktualisiert','fehlt – Stand der Erstbefüllung')}</td></tr>`;
+ $('laeufe').innerHTML=(d.laeufe||[]).slice().reverse().map(l=>`<tr><td>${esc(new Date(l.zeit).toLocaleString('de-DE'))}</td><td>${l.ergebnis==='success'?'<span class="ok">✔ ok</span>':'<span class="nein">✖ '+esc(l.ergebnis)+'</span>'}</td><td>${l.url?`<a href="${esc(l.url)}">Protokoll</a>`:''}</td></tr>`).join('')||'<tr><td>Noch keine Läufe erfasst.</td></tr>';
+ const s=d.stripe;
+ if(s){const u=s.urkunde,w=s.unterstuetzung,q=u.klicks?Math.round(100*u.verkaeufe/u.klicks):0;
+  $('stripe').innerHTML=kpi(u.klicks,'Kauf-Klicks Urkunde')+kpi(u.verkaeufe,'Urkunden verkauft')+kpi(q+' %','Klick → Kauf')+kpi(eur(u.umsatz_cent),'Umsatz Urkunde')+kpi(w.zahlungen+' / '+w.aufrufe,'Unterstützungen / Aufrufe')+kpi(eur(w.umsatz_cent),'Umsatz Unterstützung');
+  $('stripe-hinweis').textContent=(s.hinweis?s.hinweis+' ':'')+'Stand '+new Date(s.stand).toLocaleString('de-DE')+'. Nur Institut-Vorgänge, keine Kundendaten.';
+  const qs=Object.entries(u.nach_quelle||{});$('quellen').innerHTML=qs.length?'<tr><th>Herkunft</th><th>Klicks</th><th>Verkäufe</th></tr>'+qs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.klicks}</td><td>${v.verkaeufe}</td></tr>`).join(''):'';
+ }else $('stripe').innerHTML='<p>Noch keine Stripe-Daten.</p>';
+ const i=d.instagram;
+ $('ig').innerHTML=kpi(i.follower??'–','Follower')+kpi(i.reichweite_gesamt,'Reichweite gesamt')+kpi(i.reels.reichweite_schnitt,'Ø Reichweite Reel ('+i.reels.beitraege+')')+kpi(i.bilder.reichweite_schnitt,'Ø Reichweite Bild ('+i.bilder.beitraege+')');
+ $('top').innerHTML=i.top.length?'<tr><th>Top</th><th>Reichweite</th><th>Likes</th><th>Shares</th></tr>'+i.top.map(t=>`<tr><td><a href="${esc(t.permalink)}">${esc(t.akte)}</a> (${esc(t.typ)})</td><td>${t.reach}</td><td>${t.likes}</td><td>${t.shares}</td></tr>`).join(''):'<tr><td class="hint">Kennzahlen erscheinen, sobald der Instagram-Zugang hinterlegt ist.</td></tr>';
+ const v=d.vorrat;
+ $('vorrat').innerHTML=kpi(v.kommend,'Beiträge im Vorrat')+kpi(v.reels_kommend,'Reels')+kpi(v.bilder_kommend,'Bilder')+kpi(new Date(v.reicht_bis).toLocaleDateString('de-DE'),'reicht bis')+kpi(v.online_nachgewiesen,'online nachgewiesen');
+ $('nachweis').textContent=v.vergangen_ohne_nachweis?`${v.vergangen_ohne_nachweis} vergangene Termine ohne Nachweis (Autopilot ohne Zugang oder Ausfall). Zuletzt: ${v.ohne_nachweis_letzte.join(', ')}`:'Alle vergangenen Termine sind nachgewiesen oder es gab noch keine.';
+ $('naechste').innerHTML='<tr><th>Termin</th><th>Typ</th><th>Datei</th><th>Text</th></tr>'+d.naechste.map((n,k)=>`<tr><td>${new Date(n.datum).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})} ${esc(n.zeit)}</td><td>${esc(n.typ)}</td><td><a class="btn l" href="${esc(n.url)}" download>laden</a></td><td><button class="btn" data-k="${k}">Text kopieren</button> <span class="hint">${esc(n.caption.split('\n')[0]).slice(0,70)}…</span></td></tr>`).join('');
+ $('naechste').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;navigator.clipboard.writeText(d.naechste[b.dataset.k].caption).then(()=>{b.textContent='kopiert ✔'})});
+}).catch(e=>{$('fehler').style.display='block';$('fehler').textContent='Statusdaten nicht ladbar ('+e.message+'). Der Autopilot hat sie evtl. noch nicht erzeugt.'});
+</script>
+</body>
+</html>
