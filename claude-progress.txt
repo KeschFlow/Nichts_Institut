@@ -11,3 +11,4 @@ Stand: 4/5 passing (oeffentliche_website, kostenloser_bescheid, download, teilen
 Stripe-Zugang im Hub auf dauerhafte Agent-Schlüssel umgestellt (Hub-Commit 299eca5, live, Tests 75/75, 36/36, 23/23).
 Live-Prüfung 05:00: POST /p/nichts-urkunde/testkauf → „kein Schlüssel hinterlegt“.
 Fortsetzung, sobald Kesch die zwei Agent-Schlüssel hinterlegt hat (siehe BLOCKERS.md): node pruefung/abnahme.mjs verkauf_personalisierte_urkunde → unabhängige Prüfung → passing → Kauf-Button reaktivieren (KAUF-AKTIV).
+2026-12-19 06:46 UTC – 2 h auf Stripe-Sandbox-Schlüssel gewartet: weiterhin nicht hinterlegt. Punkt 5 bleibt blocked, Stopp bis Kesch die Schlüssel hinterlegt.
