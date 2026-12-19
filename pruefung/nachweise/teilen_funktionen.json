@@ -1,7 +1,7 @@
 {
   "funktion": "teilen_funktionen",
   "url": "https://keschflow.github.io/Nichts_Institut/",
-  "zeit": "2026-12-19T04:28:47.403Z",
+  "zeit": "2026-12-19T04:33:07.067Z",
   "pruefungen": [
     {
       "ok": true,
@@ -27,7 +27,7 @@
     },
     {
       "ok": true,
-      "text": "Meldung weiterleiten: Text der angezeigten Meldung + Link",
+      "text": "Meldung weiterleiten: Text der angezeigten Meldung + Link auf die geöffnete Seite",
       "info": "VEB KOMBINAT DER LPG DES NICHTS\nN-002\nAufgrund fehlender Vorgänge verlängert sic"
     },
     {

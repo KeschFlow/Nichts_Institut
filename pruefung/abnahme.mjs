@@ -1,4 +1,5 @@
 // Abnahme der Kernfunktionen im echten Browser gegen die Live-Seite (oder --url=<adresse>).
+// Einrichtung: cd pruefung && npm install && npx playwright install chromium
 // Aufruf: node pruefung/abnahme.mjs <funktion> [--url=https://…]
 // Ergebnis: pruefung/nachweise/<funktion>.json (+ Screenshots/Dateien), Exit-Code 0 nur bei Erfolg.
 import { createRequire } from "node:module";
@@ -11,7 +12,7 @@ const funktion = process.argv[2];
 const URL_ = (process.argv.find((a) => a.startsWith("--url=")) || "").slice(6) || "https://keschflow.github.io/Nichts_Institut/";
 const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "nachweise");
 fs.mkdirSync(DIR, { recursive: true });
-const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
+const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
 const ERG = { funktion, url: URL_, zeit: new Date().toISOString(), pruefungen: [] };
 const ok = (bed, text, info) => { ERG.pruefungen.push({ ok: !!bed, text, ...(info !== undefined ? { info } : {}) }); console.log((bed ? "OK   " : "FEHL ") + text + (info !== undefined ? " · " + JSON.stringify(info).slice(0, 200) : "")); };
 
@@ -165,7 +166,7 @@ const PRUEF = {
     const meldung = await page.locator("#meldung-text").textContent();
     await page.locator("#meldung-teilen").click(); await page.waitForTimeout(300);
     g = (await geteilt()).at(-1);
-    ok(g && g.text.includes(meldung) && g.text.includes(ZIEL), "Meldung weiterleiten: Text der angezeigten Meldung + Link", g?.text?.slice(0, 80));
+    ok(g && g.text.includes(meldung) && g.text.includes(page.url()), "Meldung weiterleiten: Text der angezeigten Meldung + Link auf die geöffnete Seite", g?.text?.slice(0, 80));
     // C) WhatsApp-Links
     const wa = await page.locator("#share-whatsapp");
     const href = await wa.getAttribute("href");
@@ -190,7 +191,7 @@ const PRUEF = {
     const mb = await pb.locator("#meldung-text").textContent();
     await pb.locator("#meldung-teilen").click(); await pb.waitForTimeout(300);
     ab = await pb.evaluate(() => navigator.clipboard.readText());
-    ok(ab.includes(mb) && ab.includes(ZIEL), "Fallback Meldung weiterleiten: Meldung + Link in der Zwischenablage");
+    ok(ab.includes(mb) && ab.includes(pb.url()), "Fallback Meldung weiterleiten: Meldung + Link in der Zwischenablage");
     await ctxB.close();
     // D) Ziele erreichbar
     const r1 = await fetch(ZIEL);

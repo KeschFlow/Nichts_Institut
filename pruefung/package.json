@@ -1,0 +1,12 @@
+{
+  "name": "nichts-institut-abnahme",
+  "private": true,
+  "type": "module",
+  "description": "Abnahme der Kernfunktionen im echten Browser",
+  "scripts": {
+    "abnahme": "node abnahme.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
