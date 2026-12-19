@@ -5,3 +5,9 @@
 - 2026-12-19T04:25:19+00:00 download: passing – 12/12 im echten Chromium gegen Live-Seite: echte Download-Ereignisse für Bescheid (1080×1080) und Kontrollheft (1080×1350), Dateinamen korrekt, gültige PNG-Signatur, >100 KB, Bildinhalt dekodiert und nicht leer, 0 Fehler. Unabhängige Abnahme: BESTANDEN (inkl. CRC-/Sichtprüfung).
 - 2026-12-19T04:28:53+00:00 teilen_funktionen: passing – 13/13 gegen Live-Seite: System-Teilen (aufgezeichnet) mit Link auf #bescheid, Bescheid als echtes PNG, Meldung mit Link; Zwischenablage-Fallback für alle drei; WhatsApp-Links (Seite/Bescheid) korrekt kodiert, noopener; Ziele erreichbar: Seite 200, og:image gültig, wa.me → api.whatsapp.com 200. Unabhängige Abnahme: BESTANDEN. Grenze: echtes Teilen-Menü eines Mobilgeräts nicht automatisierbar.
 - 2026-12-19T04:29:24+00:00 verkauf_personalisierte_urkunde: blocked – Stripe-Freigabe des Hubs ohne Checkout-Sessions-Berechtigung (HTTP 403) und ohne Sandbox – Test ohne echte Abbuchung unmöglich; persönliche Freigabe nötig, siehe BLOCKERS.md. Kauf-Button bleibt deaktiviert.
+
+2026-12-19 05:00 UTC – Sauberer Stopp wegen Blockade.
+Stand: 4/5 passing (oeffentliche_website, kostenloser_bescheid, download, teilen_funktionen). verkauf_personalisierte_urkunde: blocked.
+Stripe-Zugang im Hub auf dauerhafte Agent-Schlüssel umgestellt (Hub-Commit 299eca5, live, Tests 75/75, 36/36, 23/23).
+Live-Prüfung 05:00: POST /p/nichts-urkunde/testkauf → „kein Schlüssel hinterlegt“.
+Fortsetzung, sobald Kesch die zwei Agent-Schlüssel hinterlegt hat (siehe BLOCKERS.md): node pruefung/abnahme.mjs verkauf_personalisierte_urkunde → unabhängige Prüfung → passing → Kauf-Button reaktivieren (KAUF-AKTIV).
