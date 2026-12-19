@@ -10,7 +10,7 @@ Stand 2026-12-19 04:29 UTC. Geprüft über den KeschFlow Connector Hub (Agent cl
 
 **Nicht umgehbar:** Berechtigungen und Sandbox-Auswahl legt laut Stripe-Doku ausschließlich der Kontoinhaber auf der Stripe-Freigabeseite fest (je Konto/Sandbox eigene Rechte). Ein Live-Test mit echter Zahlung ist ausgeschlossen (keine echten Abbuchungen).
 
-**Benötigte Freigabe (einmal, durch Kesch):** Connector Hub → Stripe „Neu verbinden“ → bei EddieKeschflow **Checkout Sessions: Schreiben** wählen und zusätzlich eine **Sandbox** (ggf. im Stripe-Dashboard kostenlos anlegen) mit Checkout Sessions: Schreiben auswählen.
+**Benötigte Freigabe (einmal, dauerhaft, durch Kesch) – Stand 04:55 UTC:** Der Hub nutzt für Stripe jetzt Agent-API-Schlüssel statt der 14-Tage-OAuth-Freigabe (Hub-Commit 299eca5, live). Im Stripe-Dashboard zwei Agent-Schlüssel anlegen: (1) Live EddieKeschflow mit Checkout Sessions = Schreiben, Products = Lesen, Balance = Lesen; (2) Sandbox mit Checkout Sessions = Schreiben. Dann im Hub bei `stripe` und `stripe-sandbox` jeweils „Schlüssel hinterlegen“. Kein Ablauf, keine Wiederholung.
 
 **Danach automatisch ausführbar (vorbereitet):** Sandbox-Testkauf mit Testkarte 4242 im echten Browser → unbezahlt 402 → bezahlt → Namensformular → PDF-Auslieferung (Signatur, Name enthalten) → Live-Kauf-Klick bis Stripe-Bezahlseite ohne Zahlung → erst dann Kauf-Button reaktivieren (Kommentar `KAUF-AKTIV` in index.html).
 
