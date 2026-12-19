@@ -136,6 +136,66 @@ const PRUEF = {
     ok(fehler.length === 0, "keine Konsolen-, Seiten- oder Ladefehler", fehler);
     await ctx.close();
   },
+  async teilen_funktionen(browser) {
+    const ZIEL = "https://keschflow.github.io/Nichts_Institut/";
+    // A) System-Teilen (navigator.share) – aufgezeichnet, wie es ein Mobilgerät erhalten würde
+    const ctxA = await browser.newContext({ locale: "de-DE", ...devices["iPhone 13"] });
+    await ctxA.addInitScript(() => {
+      window.__geteilt = [];
+      navigator.share = async (d) => { window.__geteilt.push({ title: d.title, text: d.text, url: d.url, files: await Promise.all((d.files || []).map(async (f) => ({ name: f.name, type: f.type, size: f.size, kopf: [...new Uint8Array(await f.slice(0, 8).arrayBuffer())] }))) }); };
+      navigator.canShare = () => true;
+    });
+    const page = await ctxA.newPage();
+    const fehler = [];
+    page.on("pageerror", (e) => fehler.push("pageerror: " + e.message));
+    page.on("console", (m) => { if (m.type() === "error") fehler.push("console: " + m.text()); });
+    await page.goto(URL_, { waitUntil: "networkidle", timeout: 60000 });
+    const geteilt = () => page.evaluate(() => window.__geteilt);
+    await page.locator("#share").click(); await page.waitForTimeout(300);
+    let g = (await geteilt()).at(-1);
+    ok(g && g.url === ZIEL + "#bescheid" && g.text.length > 20, "Seite teilen: Text + Link auf den Bescheid", g);
+    await page.locator("#topic").fill("den Keller aufräumen");
+    await page.locator("#issue").click();
+    const az = (await page.locator("#case-number").textContent()).replace("Aktenzeichen ", "");
+    await page.locator("#share-case").click(); await page.waitForTimeout(800);
+    g = (await geteilt()).at(-1);
+    const f = g?.files?.[0];
+    ok(f && f.name === az + ".png" && f.type === "image/png" && f.size > 10000 && f.kopf.join() === "137,80,78,71,13,10,26,10", "Bescheid teilen: echtes PNG des Bescheids als Datei", f && { name: f.name, size: f.size });
+    ok(g.text.includes("den Keller aufräumen") && g.text.includes(ZIEL + "#bescheid"), "Bescheid teilen: Text enthält Eingabe und Link");
+    const meldung = await page.locator("#meldung-text").textContent();
+    await page.locator("#meldung-teilen").click(); await page.waitForTimeout(300);
+    g = (await geteilt()).at(-1);
+    ok(g && g.text.includes(meldung) && g.text.includes(ZIEL), "Meldung weiterleiten: Text der angezeigten Meldung + Link", g?.text?.slice(0, 80));
+    // C) WhatsApp-Links
+    const wa = await page.locator("#share-whatsapp");
+    const href = await wa.getAttribute("href");
+    ok(href.startsWith("https://wa.me/?text=") && decodeURIComponent(href.slice(20)).includes(ZIEL) && (await wa.getAttribute("target")) === "_blank" && (await wa.getAttribute("rel")).includes("noopener"), "WhatsApp (Seite): wa.me-Link mit Seitenadresse, neues Fenster, noopener");
+    const waCase = page.locator("#share-whatsapp-case");
+    const caseText = decodeURIComponent((await waCase.getAttribute("href")).slice(20));
+    ok(await waCase.isVisible() && caseText.includes(az) && caseText.includes("den Keller aufräumen") && caseText.includes(ZIEL), "WhatsApp (Bescheid): sichtbar nach Antrag, mit Aktenzeichen, Eingabe und Link");
+    ok(fehler.length === 0, "System-Teilen: keine Konsolen- oder Seitenfehler", fehler);
+    await ctxA.close();
+    // B) Ohne System-Teilen: Fallback kopiert in die Zwischenablage
+    const ctxB = await browser.newContext({ locale: "de-DE", viewport: { width: 1366, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
+    await ctxB.addInitScript(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
+    const pb = await ctxB.newPage();
+    await pb.goto(URL_, { waitUntil: "networkidle", timeout: 60000 });
+    await pb.locator("#share").click(); await pb.waitForTimeout(300);
+    let ab = await pb.evaluate(() => navigator.clipboard.readText());
+    ok(ab.includes(ZIEL + "#bescheid") && ab.length > 40, "Fallback Seite teilen: Text + Link in der Zwischenablage", ab.slice(-60));
+    await pb.locator("#issue").click();
+    await pb.locator("#share-case").click(); await pb.waitForTimeout(800);
+    ab = await pb.evaluate(() => navigator.clipboard.readText());
+    ok(ab.includes("Heute vertage ich: einfach alles") && ab.includes(ZIEL + "#bescheid"), "Fallback Bescheid teilen: Bescheidtext + Link in der Zwischenablage");
+    await ctxB.close();
+    // D) Ziele erreichbar
+    const r1 = await fetch(ZIEL);
+    ok(r1.status === 200, "Ziel Seitenlink erreichbar (HTTP 200)", r1.status);
+    const og = await fetch(ZIEL + "nichts-redaktion/assets/og.png");
+    ok(og.status === 200 && (og.headers.get("content-type") || "").includes("image/png") && (await og.arrayBuffer()).byteLength > 10000, "Vorschaubild (og:image) erreichbar und gültig", og.status);
+    const w = await fetch(href, { redirect: "follow" });
+    ok(w.status === 200 && new URL(w.url).hostname.endsWith("whatsapp.com"), "WhatsApp-Ziel erreichbar (wa.me → WhatsApp)", { status: w.status, host: new URL(w.url).hostname });
+  },
 };
 
 if (!PRUEF[funktion]) { console.error("Unbekannte Funktion. Verfügbar: " + Object.keys(PRUEF).join(", ")); process.exit(2); }

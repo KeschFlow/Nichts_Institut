@@ -1,0 +1,75 @@
+{
+  "funktion": "teilen_funktionen",
+  "url": "https://keschflow.github.io/Nichts_Institut/",
+  "zeit": "2026-12-19T04:27:08.911Z",
+  "pruefungen": [
+    {
+      "ok": true,
+      "text": "Seite teilen: Text + Link auf den Bescheid",
+      "info": {
+        "title": "Institut fürs Nichts",
+        "text": "Was bleibt bei dir heute liegen? Lass dir das Nichtstun amtlich genehmigen. Kostenlos und völlig sinnlos.",
+        "url": "https://keschflow.github.io/Nichts_Institut/#bescheid",
+        "files": []
+      }
+    },
+    {
+      "ok": true,
+      "text": "Bescheid teilen: echtes PNG des Bescheids als Datei",
+      "info": {
+        "name": "N-20261219-0001.png",
+        "size": 115591
+      }
+    },
+    {
+      "ok": true,
+      "text": "Bescheid teilen: Text enthält Eingabe und Link"
+    },
+    {
+      "ok": true,
+      "text": "Meldung weiterleiten: Text der angezeigten Meldung + Link",
+      "info": "VEB KOMBINAT DER LPG DES NICHTS\nN-002\nAufgrund fehlender Vorgänge verlängert sic"
+    },
+    {
+      "ok": true,
+      "text": "WhatsApp (Seite): wa.me-Link mit Seitenadresse, neues Fenster, noopener"
+    },
+    {
+      "ok": true,
+      "text": "WhatsApp (Bescheid): sichtbar nach Antrag, mit Aktenzeichen, Eingabe und Link"
+    },
+    {
+      "ok": true,
+      "text": "System-Teilen: keine Konsolen- oder Seitenfehler",
+      "info": []
+    },
+    {
+      "ok": true,
+      "text": "Fallback Seite teilen: Text + Link in der Zwischenablage",
+      "info": "nnlos. https://keschflow.github.io/Nichts_Institut/#bescheid"
+    },
+    {
+      "ok": true,
+      "text": "Fallback Bescheid teilen: Bescheidtext + Link in der Zwischenablage"
+    },
+    {
+      "ok": true,
+      "text": "Ziel Seitenlink erreichbar (HTTP 200)",
+      "info": 200
+    },
+    {
+      "ok": true,
+      "text": "Vorschaubild (og:image) erreichbar und gültig",
+      "info": 200
+    },
+    {
+      "ok": true,
+      "text": "WhatsApp-Ziel erreichbar (wa.me → WhatsApp)",
+      "info": {
+        "status": 200,
+        "host": "api.whatsapp.com"
+      }
+    }
+  ],
+  "bestanden": true
+}
