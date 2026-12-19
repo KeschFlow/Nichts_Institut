@@ -65,6 +65,36 @@ const PRUEF = {
       await ctx.close();
     }
   },
+  async kostenloser_bescheid(browser) {
+    const { ctx, page, fehler } = await seite(browser, devices["iPhone 13"]);
+    const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()).replaceAll("-", "");
+    ok(await page.locator("#topic").isVisible() && await page.locator("#issue").isVisible(), "Formular: Eingabefeld und Antrags-Knopf sichtbar");
+    ok(await page.locator("#download-case").isDisabled() && await page.locator("#share-case").isDisabled(), "Vor dem Antrag: Teilen/Download gesperrt");
+    await page.locator("#topic").fill("den Abwasch <b>sofort</b>");
+    await page.locator("#issue").click();
+    const nr = await page.locator("#case-number").textContent();
+    ok(new RegExp(`^Aktenzeichen N-${heute}-0001$`).test(nr), "Generierung: Aktenzeichen mit heutigem Amtstag", nr);
+    ok((await page.locator("#case-topic").innerText()) === "Heute vertage ich: den Abwasch <b>sofort</b>", "Anzeige: Eingabe erscheint im Bescheid (als Text, kein HTML)");
+    const h = await page.locator("#case-heading").innerText(), body = await page.locator("#case-body").innerText();
+    ok(h.length > 3 && !h.includes("Dein Antrag fehlt") && body.length > 10, "Anzeige: Amtsspruch und Begründung erzeugt", h);
+    ok((await page.locator("#case-stamp").innerText()) === "BEARBEITUNG ERFOLGREICH VERMIEDEN", "Anzeige: Stempel gesetzt");
+    ok(await page.locator("#certificate").isVisible(), "Anzeige: Bescheid sichtbar");
+    ok(await page.locator("#download-case").isEnabled() && await page.locator("#share-case").isEnabled(), "Nach dem Antrag: Teilen/Download freigegeben");
+    ok((await page.locator("#level").innerText()).includes("1 Bescheide"), "Zähler auf diesem Gerät: 1", await page.locator("#level").innerText());
+    await page.locator('.chip[data-topic="Sport machen"]').click();
+    ok((await page.locator("#topic").inputValue()).includes("Sport machen"), "Schnellauswahl füllt die Eingabe", await page.locator("#topic").inputValue());
+    await page.locator("#issue").click();
+    ok((await page.locator("#case-number").textContent()).endsWith("-0002") && (await page.locator("#case-topic").innerText()).includes("Sport machen"), "Zweiter Antrag: neues Aktenzeichen, neue Eingabe");
+    await page.locator("#topic").fill("");
+    await page.locator("#issue").click();
+    ok((await page.locator("#case-topic").innerText()) === "Heute vertage ich: einfach alles", "Leere Eingabe: Bescheid für „einfach alles“");
+    await page.reload({ waitUntil: "networkidle" });
+    ok((await page.locator("#level").innerText()).includes("3 Bescheide"), "Zähler bleibt nach Neuladen erhalten (lokal)");
+    await page.locator("#issue").click();
+    await page.locator("#certificate").screenshot({ path: path.join(DIR, "bescheid_anzeige.png") });
+    ok(fehler.length === 0, "keine Konsolen-, Seiten- oder Ladefehler", fehler);
+    await ctx.close();
+  },
 };
 
 if (!PRUEF[funktion]) { console.error("Unbekannte Funktion. Verfügbar: " + Object.keys(PRUEF).join(", ")); process.exit(2); }
