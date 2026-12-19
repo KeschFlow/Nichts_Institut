@@ -96,6 +96,46 @@ const PRUEF = {
     ok(fehler.length === 0, "keine Konsolen-, Seiten- oder Ladefehler", fehler);
     await ctx.close();
   },
+  async download(browser) {
+    const { ctx, page, fehler } = await seite(browser, { viewport: { width: 1366, height: 900 } });
+    // PNG prüfen: Signatur, Größe aus IHDR, nicht leer, Bildinhalt nicht einfarbig (im Browser dekodiert)
+    async function pruefePng(datei, name, breite, hoehe) {
+      const buf = fs.readFileSync(datei);
+      ok(buf.length > 10000, `${name}: Datei nicht leer`, { bytes: buf.length });
+      ok(buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])), `${name}: gültige PNG-Signatur`);
+      const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+      ok(w === breite && h === hoehe, `${name}: Bildgröße ${breite}×${hoehe}`, { w, h });
+      const farben = await page.evaluate(async (b64) => {
+        const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
+        const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+        const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, 0, c.width, c.height).data, set = new Set();
+        let dunkel = 0;
+        for (let i = 0; i < d.length; i += 4 * 97) { set.add((d[i] >> 4) * 256 + (d[i + 1] >> 4) * 16 + (d[i + 2] >> 4)); if (d[i] + d[i + 1] + d[i + 2] < 200) dunkel++; }
+        return { farben: set.size, dunkel };
+      }, buf.toString("base64"));
+      ok(farben.farben > 3 && farben.dunkel > 100, `${name}: Bild hat echten Inhalt (Schrift/Grafik, nicht leer)`, farben);
+    }
+    // 1. Bescheid als Bild
+    await page.locator("#topic").fill("die Steuererklärung");
+    await page.locator("#issue").click();
+    const az = (await page.locator("#case-number").textContent()).replace("Aktenzeichen ", "");
+    const [d1] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), page.locator("#download-case").click()]);
+    const f1 = path.join(DIR, "download_bescheid.png");
+    await d1.saveAs(f1);
+    ok(d1.suggestedFilename() === az + ".png", "Bescheid: Dateiname = Aktenzeichen.png", d1.suggestedFilename());
+    await pruefePng(f1, "Bescheid", 1080, 1080);
+    // 2. Kontrollheft als Bild (mit heute vermerktem Ruhetag)
+    await page.locator("#ruhe-tag").click();
+    ok((await page.locator("#ruhe-stand").textContent()).startsWith("1 / 30"), "Kontrollheft: Ruhetag vermerkt");
+    const [d2] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), page.locator("#ruhe-download").click()]);
+    const f2 = path.join(DIR, "download_kontrollheft.png");
+    await d2.saveAs(f2);
+    ok(d2.suggestedFilename() === "Nichtstun-Kontrollheft.png", "Kontrollheft: Dateiname", d2.suggestedFilename());
+    await pruefePng(f2, "Kontrollheft", 1080, 1350);
+    ok(fehler.length === 0, "keine Konsolen-, Seiten- oder Ladefehler", fehler);
+    await ctx.close();
+  },
 };
 
 if (!PRUEF[funktion]) { console.error("Unbekannte Funktion. Verfügbar: " + Object.keys(PRUEF).join(", ")); process.exit(2); }
