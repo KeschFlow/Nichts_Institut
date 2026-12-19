@@ -51,8 +51,10 @@
     {
       "id": "verkauf_personalisierte_urkunde",
       "kriterien": "Checkout, Personalisierung und Auslieferung im Stripe-Testmodus vollständig geprüft, keine echten Abbuchungen",
-      "status": "failing",
-      "nachweise": []
+      "status": "blocked",
+      "nachweise": [],
+      "notiz": "Stripe-Freigabe des Hubs ohne Checkout-Sessions-Berechtigung (HTTP 403) und ohne Sandbox – Test ohne echte Abbuchung unmöglich; persönliche Freigabe nötig, siehe BLOCKERS.md. Kauf-Button bleibt deaktiviert.",
+      "geprueft": "2026-12-19T04:29:24+00:00"
     }
   ]
 }
