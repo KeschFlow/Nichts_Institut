@@ -1,0 +1,77 @@
+// Abnahme der Kernfunktionen im echten Browser gegen die Live-Seite (oder --url=<adresse>).
+// Aufruf: node pruefung/abnahme.mjs <funktion> [--url=https://…]
+// Ergebnis: pruefung/nachweise/<funktion>.json (+ Screenshots/Dateien), Exit-Code 0 nur bei Erfolg.
+import { createRequire } from "node:module";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+const { chromium, devices } = createRequire(import.meta.url)("playwright");
+
+const funktion = process.argv[2];
+const URL_ = (process.argv.find((a) => a.startsWith("--url=")) || "").slice(6) || "https://keschflow.github.io/Nichts_Institut/";
+const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "nachweise");
+fs.mkdirSync(DIR, { recursive: true });
+const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
+const ERG = { funktion, url: URL_, zeit: new Date().toISOString(), pruefungen: [] };
+const ok = (bed, text, info) => { ERG.pruefungen.push({ ok: !!bed, text, ...(info !== undefined ? { info } : {}) }); console.log((bed ? "OK   " : "FEHL ") + text + (info !== undefined ? " · " + JSON.stringify(info).slice(0, 200) : "")); };
+
+async function seite(browser, geraet = {}) {
+  const ctx = await browser.newContext({ locale: "de-DE", acceptDownloads: true, ...geraet });
+  const page = await ctx.newPage();
+  const fehler = [];
+  page.on("console", (m) => { if (m.type() === "error") fehler.push("console: " + m.text()); });
+  page.on("pageerror", (e) => fehler.push("pageerror: " + e.message));
+  page.on("requestfailed", (r) => fehler.push("request: " + r.url() + " " + (r.failure()?.errorText || "")));
+  page.on("response", (r) => { if (r.status() >= 400) fehler.push("http " + r.status() + ": " + r.url()); });
+  const antwort = await page.goto(URL_, { waitUntil: "networkidle", timeout: 60000 });
+  return { ctx, page, fehler, antwort };
+}
+
+const PRUEF = {
+  async oeffentliche_website(browser) {
+    // Build: letzter GitHub-Pages-Lauf erfolgreich und Live-Seite = index.html auf main
+    try {
+      const lauf = JSON.parse(execFileSync("gh", ["api", "repos/KeschFlow/Nichts_Institut/actions/runs?branch=main&per_page=10", "--jq", '[.workflow_runs[]|select(.name=="pages build and deployment")][0]|{sha:.head_sha,status,conclusion}'], { encoding: "utf8" }));
+      ok(lauf.status === "completed" && lauf.conclusion === "success", "Build: letzter Pages-Build auf main erfolgreich", lauf);
+      const repo = execFileSync("gh", ["api", `repos/KeschFlow/Nichts_Institut/contents/index.html?ref=${lauf.sha}`, "--jq", ".content"], { encoding: "utf8" });
+      const live = await (await fetch(URL_)).text();
+      ok(Buffer.from(repo.replace(/\s/g, ""), "base64").toString("utf8") === live, "Build: Live-Seite entspricht exakt dem gebauten Stand", lauf.sha.slice(0, 7));
+    } catch (e) { ok(false, "Build-Status nicht ermittelbar", e.message.slice(0, 200)); }
+    for (const [name, geraet] of [["desktop", { viewport: { width: 1366, height: 900 } }], ["mobil", devices["iPhone 13"]]]) {
+      const { ctx, page, fehler, antwort } = await seite(browser, geraet);
+      ok(antwort.status() === 200, `${name}: Startseite lädt (HTTP 200)`, antwort.status());
+      const h1 = page.locator("h1").first();
+      ok(await h1.isVisible() && (await h1.innerText()).includes("nichts"), `${name}: Überschrift sichtbar`);
+      const ueberlauf = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      ok(ueberlauf <= 1, `${name}: kein horizontales Überlaufen`, { ueberlauf });
+      const ziele = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")).filter((h) => h.length > 1));
+      const ohneZiel = await page.evaluate((zs) => zs.filter((h) => !document.getElementById(decodeURIComponent(h.slice(1)))), [...new Set(ziele)]);
+      ok(ziele.length > 0 && ohneZiel.length === 0, `${name}: alle ${new Set(ziele).size} Sprungziele der Navigation existieren`, { ohneZiel });
+      for (const h of [...new Set(ziele)]) {
+        const link = page.locator(`a[href="${h}"]:visible`).first();
+        if (!(await link.count())) continue;
+        await link.click();
+        await page.waitForTimeout(700);
+        const imBild = await page.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }, decodeURIComponent(h.slice(1)));
+        ok(imBild && (await page.evaluate(() => location.hash)) === h, `${name}: Klick auf ${h} springt zum Abschnitt`);
+      }
+      const interneLinks = await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.href).filter((h) => h.startsWith(location.origin) && !h.includes("#")));
+      for (const l of [...new Set(interneLinks)]) {
+        const r = await ctx.request.get(l);
+        ok(r.status() === 200, `${name}: interner Link erreichbar ${l.replace(URL_, "/")}`, r.status());
+      }
+      await page.screenshot({ path: path.join(DIR, `website_${name}.png`), fullPage: false });
+      ok(fehler.length === 0, `${name}: keine Konsolen-, Seiten- oder Ladefehler`, fehler);
+      await ctx.close();
+    }
+  },
+};
+
+if (!PRUEF[funktion]) { console.error("Unbekannte Funktion. Verfügbar: " + Object.keys(PRUEF).join(", ")); process.exit(2); }
+const browser = await chromium.launch({ proxy });
+try { await PRUEF[funktion](browser); } catch (e) { ok(false, "Abbruch: " + e.message); }
+await browser.close();
+ERG.bestanden = ERG.pruefungen.length > 0 && ERG.pruefungen.every((p) => p.ok);
+fs.writeFileSync(path.join(DIR, funktion + ".json"), JSON.stringify(ERG, null, 2) + "\n");
+console.log(`\n${funktion}: ${ERG.pruefungen.filter((p) => p.ok).length}/${ERG.pruefungen.length} – ${ERG.bestanden ? "BESTANDEN" : "NICHT BESTANDEN"}`);
+process.exit(ERG.bestanden ? 0 : 1);
