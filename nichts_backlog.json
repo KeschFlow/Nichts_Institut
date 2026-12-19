@@ -1,0 +1,12 @@
+{
+  "projekt": "KeschFlow/Nichts_Institut",
+  "live_url": "https://keschflow.github.io/Nichts_Institut/",
+  "pruefskript": "pruefung/abnahme.mjs",
+  "funktionen": [
+    {"id": "oeffentliche_website", "kriterien": "Startseite lädt, Navigation (Sprungziele) funktioniert, mobile Darstellung ohne horizontales Überlaufen, keine Konsolen-/Seitenfehler, Pages-Build erfolgreich", "status": "failing", "nachweise": []},
+    {"id": "kostenloser_bescheid", "kriterien": "Formular vorhanden, Eingabe möglich, Bescheid wird generiert und angezeigt", "status": "failing", "nachweise": []},
+    {"id": "download", "kriterien": "Echter Datei-Download, Datei gültig (Format-Signatur) und nicht leer", "status": "failing", "nachweise": []},
+    {"id": "teilen_funktionen", "kriterien": "Share- und Link-Funktionen liefern Inhalte mit gültigem, erreichbarem Ziel", "status": "failing", "nachweise": []},
+    {"id": "verkauf_personalisierte_urkunde", "kriterien": "Checkout, Personalisierung und Auslieferung im Stripe-Testmodus vollständig geprüft, keine echten Abbuchungen", "status": "failing", "nachweise": []}
+  ]
+}
