@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-19T01:02+01:00",
+ "erzeugt": "2026-12-19T01:04+01:00",
  "konto": "@institutfursnichts",
  "zugaenge": {
   "instagram": false,
@@ -12,6 +12,11 @@
    "zeit": "2026-12-19T00:51+01:00",
    "ergebnis": "success",
    "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/50413476987"
+  },
+  {
+   "zeit": "2026-12-19T01:04+01:00",
+   "ergebnis": "success",
+   "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/50415110651"
   }
  ],
  "vorrat": {
