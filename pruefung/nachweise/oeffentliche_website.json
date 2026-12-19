@@ -1,0 +1,94 @@
+{
+  "funktion": "oeffentliche_website",
+  "url": "https://keschflow.github.io/Nichts_Institut/",
+  "zeit": "2026-12-19T04:22:03.378Z",
+  "pruefungen": [
+    {
+      "ok": true,
+      "text": "Build: letzter Pages-Build auf main erfolgreich",
+      "info": {
+        "conclusion": "success",
+        "sha": "3024f27b754ccca825b4f41d611f311c0815b18e",
+        "status": "completed"
+      }
+    },
+    {
+      "ok": true,
+      "text": "Build: Live-Seite entspricht exakt dem gebauten Stand",
+      "info": "3024f27"
+    },
+    {
+      "ok": true,
+      "text": "desktop: Startseite lädt (HTTP 200)",
+      "info": 200
+    },
+    {
+      "ok": true,
+      "text": "desktop: Überschrift „Wir machen nichts. Aber richtig.“ sichtbar"
+    },
+    {
+      "ok": true,
+      "text": "desktop: kein horizontales Überlaufen",
+      "info": {
+        "ueberlauf": 0
+      }
+    },
+    {
+      "ok": true,
+      "text": "desktop: alle 2 Sprungziele der Navigation existieren",
+      "info": {
+        "ohneZiel": []
+      }
+    },
+    {
+      "ok": true,
+      "text": "desktop: Klick auf #bescheid springt zum Abschnitt"
+    },
+    {
+      "ok": true,
+      "text": "desktop: Klick auf #unterstuetzen springt zum Abschnitt"
+    },
+    {
+      "ok": true,
+      "text": "desktop: keine Konsolen-, Seiten- oder Ladefehler",
+      "info": []
+    },
+    {
+      "ok": true,
+      "text": "mobil: Startseite lädt (HTTP 200)",
+      "info": 200
+    },
+    {
+      "ok": true,
+      "text": "mobil: Überschrift „Wir machen nichts. Aber richtig.“ sichtbar"
+    },
+    {
+      "ok": true,
+      "text": "mobil: kein horizontales Überlaufen",
+      "info": {
+        "ueberlauf": 0
+      }
+    },
+    {
+      "ok": true,
+      "text": "mobil: alle 2 Sprungziele der Navigation existieren",
+      "info": {
+        "ohneZiel": []
+      }
+    },
+    {
+      "ok": true,
+      "text": "mobil: Klick auf #bescheid springt zum Abschnitt"
+    },
+    {
+      "ok": true,
+      "text": "mobil: Klick auf #unterstuetzen springt zum Abschnitt"
+    },
+    {
+      "ok": true,
+      "text": "mobil: keine Konsolen-, Seiten- oder Ladefehler",
+      "info": []
+    }
+  ],
+  "bestanden": true
+}

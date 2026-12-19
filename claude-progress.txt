@@ -1,0 +1,15 @@
+# Fortschritt Backlog-Abnahme Nichts_Institut
+
+- 2026-12-19T04:22:26+00:00 oeffentliche_website: passing – 16/16 im echten Chromium gegen Live-Seite (Desktop + iPhone 13): HTTP 200, Überschrift, kein Überlauf, beide Sprungziele angeklickt, 0 Konsolen-/Lade-/HTTP-Fehler, Pages-Build erfolgreich, Live = gebauter Stand. Unabhängige Abnahme: BESTANDEN. Nicht geprüft (Proxy dieser Sitzung): Erreichbarkeit der externen Impressum-/Datenschutz-Links.
+- 2026-12-19T04:24:05+00:00 kostenloser_bescheid: passing – 14/14 im echten Chromium (iPhone 13) gegen Live-Seite: Formular sichtbar, Eingabe/Schnellauswahl/leere Eingabe, Aktenzeichen mit heutigem Amtstag und Laufnummer, Amtsspruch aus Katalog, Eingabe nur als Text (kein HTML), Stempel, Zähler lokal persistent, 0 Fehler. Unabhängige Abnahme: BESTANDEN.
+- 2026-12-19T04:25:19+00:00 download: passing – 12/12 im echten Chromium gegen Live-Seite: echte Download-Ereignisse für Bescheid (1080×1080) und Kontrollheft (1080×1350), Dateinamen korrekt, gültige PNG-Signatur, >100 KB, Bildinhalt dekodiert und nicht leer, 0 Fehler. Unabhängige Abnahme: BESTANDEN (inkl. CRC-/Sichtprüfung).
+- 2026-12-19T04:28:53+00:00 teilen_funktionen: passing – 13/13 gegen Live-Seite: System-Teilen (aufgezeichnet) mit Link auf #bescheid, Bescheid als echtes PNG, Meldung mit Link; Zwischenablage-Fallback für alle drei; WhatsApp-Links (Seite/Bescheid) korrekt kodiert, noopener; Ziele erreichbar: Seite 200, og:image gültig, wa.me → api.whatsapp.com 200. Unabhängige Abnahme: BESTANDEN. Grenze: echtes Teilen-Menü eines Mobilgeräts nicht automatisierbar.
+- 2026-12-19T04:29:24+00:00 verkauf_personalisierte_urkunde: blocked – Stripe-Freigabe des Hubs ohne Checkout-Sessions-Berechtigung (HTTP 403) und ohne Sandbox – Test ohne echte Abbuchung unmöglich; persönliche Freigabe nötig, siehe BLOCKERS.md. Kauf-Button bleibt deaktiviert.
+
+2026-12-19 05:00 UTC – Sauberer Stopp wegen Blockade.
+Stand: 4/5 passing (oeffentliche_website, kostenloser_bescheid, download, teilen_funktionen). verkauf_personalisierte_urkunde: blocked.
+Stripe-Zugang im Hub auf dauerhafte Agent-Schlüssel umgestellt (Hub-Commit 299eca5, live, Tests 75/75, 36/36, 23/23).
+Live-Prüfung 05:00: POST /p/nichts-urkunde/testkauf → „kein Schlüssel hinterlegt“.
+Fortsetzung, sobald Kesch die zwei Agent-Schlüssel hinterlegt hat (siehe BLOCKERS.md): node pruefung/abnahme.mjs verkauf_personalisierte_urkunde → unabhängige Prüfung → passing → Kauf-Button reaktivieren (KAUF-AKTIV).
+2026-12-19 06:46 UTC – 2 h auf Stripe-Sandbox-Schlüssel gewartet: weiterhin nicht hinterlegt. Punkt 5 bleibt blocked, Stopp bis Kesch die Schlüssel hinterlegt.
+- 2026-12-19T14:48:32+00:00 verkauf_personalisierte_urkunde: passing – Sandbox-Testkauf gegen Live-Hub und echte Stripe-Sandbox 8/8: Checkout cs_test, 402 ohne Zahlung (auch erzwungen), 2,99 € in Euro, Testkarte 4242, serverseitige Zahlungsprüfung, PDF-Download mit Name, zweiter Name 403. Unabhängige Prüfung: BESTANDEN. Keine echte Abbuchung; Live-Zähler 0 Verkäufe.

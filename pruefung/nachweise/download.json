@@ -1,0 +1,81 @@
+{
+  "funktion": "download",
+  "url": "https://keschflow.github.io/Nichts_Institut/",
+  "zeit": "2026-12-19T04:24:50.210Z",
+  "pruefungen": [
+    {
+      "ok": true,
+      "text": "Bescheid: Dateiname = Aktenzeichen.png",
+      "info": "N-20261219-0001.png"
+    },
+    {
+      "ok": true,
+      "text": "Bescheid: Datei nicht leer",
+      "info": {
+        "bytes": 116989
+      }
+    },
+    {
+      "ok": true,
+      "text": "Bescheid: gültige PNG-Signatur"
+    },
+    {
+      "ok": true,
+      "text": "Bescheid: Bildgröße 1080×1080",
+      "info": {
+        "w": 1080,
+        "h": 1080
+      }
+    },
+    {
+      "ok": true,
+      "text": "Bescheid: Bild hat echten Inhalt (Schrift/Grafik, nicht leer)",
+      "info": {
+        "farben": 33,
+        "dunkel": 490
+      }
+    },
+    {
+      "ok": true,
+      "text": "Kontrollheft: Ruhetag vermerkt"
+    },
+    {
+      "ok": true,
+      "text": "Kontrollheft: Dateiname",
+      "info": "Nichtstun-Kontrollheft.png"
+    },
+    {
+      "ok": true,
+      "text": "Kontrollheft: Datei nicht leer",
+      "info": {
+        "bytes": 131133
+      }
+    },
+    {
+      "ok": true,
+      "text": "Kontrollheft: gültige PNG-Signatur"
+    },
+    {
+      "ok": true,
+      "text": "Kontrollheft: Bildgröße 1080×1350",
+      "info": {
+        "w": 1080,
+        "h": 1350
+      }
+    },
+    {
+      "ok": true,
+      "text": "Kontrollheft: Bild hat echten Inhalt (Schrift/Grafik, nicht leer)",
+      "info": {
+        "farben": 46,
+        "dunkel": 240
+      }
+    },
+    {
+      "ok": true,
+      "text": "keine Konsolen-, Seiten- oder Ladefehler",
+      "info": []
+    }
+  ],
+  "bestanden": true
+}

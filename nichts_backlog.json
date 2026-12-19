@@ -1,0 +1,64 @@
+{
+  "projekt": "KeschFlow/Nichts_Institut",
+  "live_url": "https://keschflow.github.io/Nichts_Institut/",
+  "pruefskript": "pruefung/abnahme.mjs",
+  "funktionen": [
+    {
+      "id": "oeffentliche_website",
+      "kriterien": "Startseite lädt, Navigation (Sprungziele) funktioniert, mobile Darstellung ohne horizontales Überlaufen, keine Konsolen-/Seitenfehler, Pages-Build erfolgreich",
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/oeffentliche_website.json",
+        "pruefung/nachweise/website_desktop.png",
+        "pruefung/nachweise/website_mobil.png"
+      ],
+      "notiz": "16/16 im echten Chromium gegen Live-Seite (Desktop + iPhone 13): HTTP 200, Überschrift, kein Überlauf, beide Sprungziele angeklickt, 0 Konsolen-/Lade-/HTTP-Fehler, Pages-Build erfolgreich, Live = gebauter Stand. Unabhängige Abnahme: BESTANDEN. Nicht geprüft (Proxy dieser Sitzung): Erreichbarkeit der externen Impressum-/Datenschutz-Links.",
+      "geprueft": "2026-12-19T04:22:26+00:00"
+    },
+    {
+      "id": "kostenloser_bescheid",
+      "kriterien": "Formular vorhanden, Eingabe möglich, Bescheid wird generiert und angezeigt",
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/kostenloser_bescheid.json",
+        "pruefung/nachweise/bescheid_anzeige.png"
+      ],
+      "notiz": "14/14 im echten Chromium (iPhone 13) gegen Live-Seite: Formular sichtbar, Eingabe/Schnellauswahl/leere Eingabe, Aktenzeichen mit heutigem Amtstag und Laufnummer, Amtsspruch aus Katalog, Eingabe nur als Text (kein HTML), Stempel, Zähler lokal persistent, 0 Fehler. Unabhängige Abnahme: BESTANDEN.",
+      "geprueft": "2026-12-19T04:24:05+00:00"
+    },
+    {
+      "id": "download",
+      "kriterien": "Echter Datei-Download, Datei gültig (Format-Signatur) und nicht leer",
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/download.json",
+        "pruefung/nachweise/download_bescheid.png",
+        "pruefung/nachweise/download_kontrollheft.png"
+      ],
+      "notiz": "12/12 im echten Chromium gegen Live-Seite: echte Download-Ereignisse für Bescheid (1080×1080) und Kontrollheft (1080×1350), Dateinamen korrekt, gültige PNG-Signatur, >100 KB, Bildinhalt dekodiert und nicht leer, 0 Fehler. Unabhängige Abnahme: BESTANDEN (inkl. CRC-/Sichtprüfung).",
+      "geprueft": "2026-12-19T04:25:19+00:00"
+    },
+    {
+      "id": "teilen_funktionen",
+      "kriterien": "Share- und Link-Funktionen liefern Inhalte mit gültigem, erreichbarem Ziel",
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/teilen_funktionen.json"
+      ],
+      "notiz": "13/13 gegen Live-Seite: System-Teilen (aufgezeichnet) mit Link auf #bescheid, Bescheid als echtes PNG, Meldung mit Link; Zwischenablage-Fallback für alle drei; WhatsApp-Links (Seite/Bescheid) korrekt kodiert, noopener; Ziele erreichbar: Seite 200, og:image gültig, wa.me → api.whatsapp.com 200. Unabhängige Abnahme: BESTANDEN. Grenze: echtes Teilen-Menü eines Mobilgeräts nicht automatisierbar.",
+      "geprueft": "2026-12-19T04:28:53+00:00"
+    },
+    {
+      "id": "verkauf_personalisierte_urkunde",
+      "kriterien": "Checkout, Personalisierung und Auslieferung im Stripe-Testmodus vollständig geprüft, keine echten Abbuchungen",
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/verkauf_personalisierte_urkunde.json",
+        "pruefung/nachweise/urkunde_testkauf.pdf",
+        "pruefung/nachweise/testkauf_bestaetigung.png"
+      ],
+      "notiz": "Sandbox-Testkauf gegen Live-Hub und echte Stripe-Sandbox 8/8: Checkout cs_test, 402 ohne Zahlung (auch erzwungen), 2,99 € in Euro, Testkarte 4242, serverseitige Zahlungsprüfung, PDF-Download mit Name, zweiter Name 403. Unabhängige Prüfung: BESTANDEN. Keine echte Abbuchung; Live-Zähler 0 Verkäufe.",
+      "geprueft": "2026-12-19T14:48:32+00:00"
+    }
+  ]
+}
