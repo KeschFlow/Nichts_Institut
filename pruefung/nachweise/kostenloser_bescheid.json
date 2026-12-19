@@ -1,0 +1,69 @@
+{
+  "funktion": "kostenloser_bescheid",
+  "url": "https://keschflow.github.io/Nichts_Institut/",
+  "zeit": "2026-12-19T04:23:57.360Z",
+  "pruefungen": [
+    {
+      "ok": true,
+      "text": "Formular: Eingabefeld und Antrags-Knopf sichtbar"
+    },
+    {
+      "ok": true,
+      "text": "Vor dem Antrag: Teilen/Download gesperrt"
+    },
+    {
+      "ok": true,
+      "text": "Generierung: Aktenzeichen mit heutigem Amtstag",
+      "info": "Aktenzeichen N-20261219-0001"
+    },
+    {
+      "ok": true,
+      "text": "Anzeige: Eingabe erscheint im Bescheid (als Text, kein HTML)"
+    },
+    {
+      "ok": true,
+      "text": "Anzeige: Amtsspruch und Begründung sind ein Paar aus dem hinterlegten Katalog",
+      "info": "DRINGEND NICHT DRINGEND."
+    },
+    {
+      "ok": true,
+      "text": "Anzeige: Stempel gesetzt"
+    },
+    {
+      "ok": true,
+      "text": "Anzeige: Bescheid sichtbar"
+    },
+    {
+      "ok": true,
+      "text": "Nach dem Antrag: Teilen/Download freigegeben"
+    },
+    {
+      "ok": true,
+      "text": "Zähler auf diesem Gerät: 1",
+      "info": "Deine Verwaltungsstufe: Antragsteller · 1 Bescheide auf diesem Gerät."
+    },
+    {
+      "ok": true,
+      "text": "Schnellauswahl füllt die Eingabe",
+      "info": "Sport machen"
+    },
+    {
+      "ok": true,
+      "text": "Zweiter Antrag: neues Aktenzeichen, neue Eingabe"
+    },
+    {
+      "ok": true,
+      "text": "Leere Eingabe: Bescheid für „einfach alles“"
+    },
+    {
+      "ok": true,
+      "text": "Zähler bleibt nach Neuladen erhalten (lokal)"
+    },
+    {
+      "ok": true,
+      "text": "keine Konsolen-, Seiten- oder Ladefehler",
+      "info": []
+    }
+  ],
+  "bestanden": true
+}
