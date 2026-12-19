@@ -29,8 +29,14 @@
     {
       "id": "download",
       "kriterien": "Echter Datei-Download, Datei gültig (Format-Signatur) und nicht leer",
-      "status": "failing",
-      "nachweise": []
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/download.json",
+        "pruefung/nachweise/download_bescheid.png",
+        "pruefung/nachweise/download_kontrollheft.png"
+      ],
+      "notiz": "12/12 im echten Chromium gegen Live-Seite: echte Download-Ereignisse für Bescheid (1080×1080) und Kontrollheft (1080×1350), Dateinamen korrekt, gültige PNG-Signatur, >100 KB, Bildinhalt dekodiert und nicht leer, 0 Fehler. Unabhängige Abnahme: BESTANDEN (inkl. CRC-/Sichtprüfung).",
+      "geprueft": "2026-12-19T04:25:19+00:00"
     },
     {
       "id": "teilen_funktionen",
