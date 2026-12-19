@@ -36,7 +36,9 @@ a{color:inherit}.btn{font:inherit;font-size:12px;border:1px solid var(--ink);bac
 </section>
 
 <div class="grid">
-<section><h2>2 · Verkäufe (Stripe)</h2><div class="kpis" id="stripe"></div><p class="hint" id="stripe-hinweis"></p><table id="quellen"></table></section>
+<section><h2>2 · Verkäufe (Stripe) – geschützt</h2>
+<form id="schloss" autocomplete="off"><label for="pass">Kontrollschlüssel</label> <input id="pass" type="password" autocomplete="current-password"> <button class="btn" type="submit">Entsperren</button> <span class="hint" id="schloss-info"></span></form>
+<div class="kpis" id="stripe"></div><p class="hint" id="stripe-hinweis"></p><table id="quellen"></table></section>
 <section><h2>3 · Instagram</h2><div class="kpis" id="ig"></div><table id="top"></table></section>
 </div>
 
@@ -59,14 +61,10 @@ fetch('../social/autopilot/daten/status.json?'+Date.now()).then(r=>{if(!r.ok)thr
  const z=d.zugaenge;
  $('zugaenge').innerHTML=`<tr><td>Instagram-Zugang (IG_TOKEN)</td><td>${ja(z.instagram,'hinterlegt – Autopilot veröffentlicht','fehlt – Veröffentlichen läuft über Supermetrics bis 30.12. bzw. Handbetrieb')}</td></tr>
  <tr><td>Selbstverlängerung (GH_PAT)</td><td>${ja(z.selbstverlaengerung,'hinterlegt','fehlt – Instagram-Zugang liefe nach 60 Tagen ab')}</td></tr>
- <tr><td>Stripe-Kennzahlen (STRIPE_READ_KEY)</td><td>${ja(z.stripe,'hinterlegt – täglich aktualisiert','fehlt – Stand der Erstbefüllung')}</td></tr>`;
+ <tr><td>Kontrollschlüssel (KONTROLL_SCHLUESSEL)</td><td>${ja(z.kontrollschluessel,'hinterlegt – Verkaufszahlen nur verschlüsselt','fehlt – Verkaufszahlen werden nicht erfasst')}</td></tr>
+ <tr><td>Stripe-Kennzahlen (STRIPE_READ_KEY)</td><td>${ja(z.stripe,'hinterlegt – täglich aktualisiert','fehlt')}</td></tr>`;
  $('laeufe').innerHTML=(d.laeufe||[]).slice().reverse().map(l=>`<tr><td>${esc(new Date(l.zeit).toLocaleString('de-DE'))}</td><td>${l.ergebnis==='success'?'<span class="ok">✔ ok</span>':'<span class="nein">✖ '+esc(l.ergebnis)+'</span>'}</td><td>${l.url?`<a href="${esc(l.url)}">Protokoll</a>`:''}</td></tr>`).join('')||'<tr><td>Noch keine Läufe erfasst.</td></tr>';
- const s=d.stripe;
- if(s){const u=s.urkunde,w=s.unterstuetzung,q=u.klicks?Math.round(100*u.verkaeufe/u.klicks):0;
-  $('stripe').innerHTML=kpi(u.klicks,'Kauf-Klicks Urkunde')+kpi(u.verkaeufe,'Urkunden verkauft')+kpi(q+' %','Klick → Kauf')+kpi(eur(u.umsatz_cent),'Umsatz Urkunde')+kpi(w.zahlungen+' / '+w.aufrufe,'Unterstützungen / Aufrufe')+kpi(eur(w.umsatz_cent),'Umsatz Unterstützung');
-  $('stripe-hinweis').textContent=(s.hinweis?s.hinweis+' ':'')+'Stand '+new Date(s.stand).toLocaleString('de-DE')+'. Nur Institut-Vorgänge, keine Kundendaten.';
-  const qs=Object.entries(u.nach_quelle||{});$('quellen').innerHTML=qs.length?'<tr><th>Herkunft</th><th>Klicks</th><th>Verkäufe</th></tr>'+qs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.klicks}</td><td>${v.verkaeufe}</td></tr>`).join(''):'';
- }else $('stripe').innerHTML='<p>Noch keine Stripe-Daten.</p>';
+ $('schloss-info').textContent=d.stripe&&d.stripe.verschluesselt?'Stand '+new Date(d.stripe.stand).toLocaleString('de-DE'):'Noch keine verschlüsselten Verkaufszahlen vorhanden.';
  const i=d.instagram;
  $('ig').innerHTML=kpi(i.follower??'–','Follower')+kpi(i.reichweite_gesamt,'Reichweite gesamt')+kpi(i.reels.reichweite_schnitt,'Ø Reichweite Reel ('+i.reels.beitraege+')')+kpi(i.bilder.reichweite_schnitt,'Ø Reichweite Bild ('+i.bilder.beitraege+')');
  $('top').innerHTML=i.top.length?'<tr><th>Top</th><th>Reichweite</th><th>Likes</th><th>Shares</th></tr>'+i.top.map(t=>`<tr><td><a href="${esc(t.permalink)}">${esc(t.akte)}</a> (${esc(t.typ)})</td><td>${t.reach}</td><td>${t.likes}</td><td>${t.shares}</td></tr>`).join(''):'<tr><td class="hint">Kennzahlen erscheinen, sobald der Instagram-Zugang hinterlegt ist.</td></tr>';
@@ -76,6 +74,23 @@ fetch('../social/autopilot/daten/status.json?'+Date.now()).then(r=>{if(!r.ok)thr
  $('naechste').innerHTML='<tr><th>Termin</th><th>Typ</th><th>Datei</th><th>Text</th></tr>'+d.naechste.map((n,k)=>`<tr><td>${new Date(n.datum).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})} ${esc(n.zeit)}</td><td>${esc(n.typ)}</td><td><a class="btn l" href="${esc(n.url)}" download>laden</a></td><td><button class="btn" data-k="${k}">Text kopieren</button> <span class="hint">${esc(n.caption.split('\n')[0]).slice(0,70)}…</span></td></tr>`).join('');
  $('naechste').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;navigator.clipboard.writeText(d.naechste[b.dataset.k].caption).then(()=>{b.textContent='kopiert ✔'})});
 }).catch(e=>{$('fehler').style.display='block';$('fehler').textContent='Statusdaten nicht ladbar ('+e.message+'). Der Autopilot hat sie evtl. noch nicht erzeugt.'});
+// Verkaufszahlen: nur verschlüsselt im Repo (stripe.enc.json), Entschlüsselung lokal im Browser.
+const ub64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function entsperren(pass){
+ const r=await fetch('../social/autopilot/daten/stripe.enc.json?'+Date.now());if(!r.ok)throw new Error('keine Daten');
+ const h=await r.json(),te=new TextEncoder();
+ const basis=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:ub64(h.salz),iterations:h.runden},basis,{name:'AES-GCM',length:256},false,['decrypt']);
+ const s=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(h.iv)},k,ub64(h.daten))));
+ const u=s.urkunde,w=s.unterstuetzung,q=u.klicks?Math.round(100*u.verkaeufe/u.klicks):0;
+ $('stripe').innerHTML=kpi(u.klicks,'Kauf-Klicks Urkunde')+kpi(u.verkaeufe,'Urkunden verkauft')+kpi(q+' %','Klick → Kauf')+kpi(eur(u.umsatz_cent),'Umsatz Urkunde')+kpi(w.zahlungen+' / '+w.aufrufe,'Unterstützungen / Aufrufe')+kpi(eur(w.umsatz_cent),'Umsatz Unterstützung');
+ $('stripe-hinweis').textContent='Stand '+new Date(s.stand).toLocaleString('de-DE')+'. Nur Institut-Vorgänge, keine Kundendaten.';
+ const qs=Object.entries(u.nach_quelle||{});$('quellen').innerHTML=qs.length?'<tr><th>Herkunft</th><th>Klicks</th><th>Verkäufe</th></tr>'+qs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.klicks}</td><td>${v.verkaeufe}</td></tr>`).join(''):'';
+ $('schloss').style.display='none';
+}
+$('schloss').addEventListener('submit',e=>{e.preventDefault();const p=$('pass').value;$('schloss-info').textContent='prüfe …';
+ entsperren(p).then(()=>sessionStorage.setItem('ks',p)).catch(()=>{$('schloss-info').textContent='Falscher Schlüssel oder noch keine Daten.'})});
+if(sessionStorage.getItem('ks'))entsperren(sessionStorage.getItem('ks')).catch(()=>sessionStorage.removeItem('ks'));
 </script>
 </body>
 </html>

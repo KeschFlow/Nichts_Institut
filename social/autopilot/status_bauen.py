@@ -5,9 +5,9 @@ Quellen (gemeinsame Datenbasis im Repo):
   daten/veroeffentlicht.json  was online ist (Autopilot, Supermetrics, von Hand)
   daten/kennzahlen.csv     Instagram-Kennzahlen je Beitrag
   daten/konto.csv          Follower-Verlauf
-  daten/stripe.json        Kauf-Klicks, Verkäufe, Unterstützungen
+  daten/stripe.enc.json    Verkaufszahlen – NUR verschlüsselt; hier wird nur geprüft, ob vorhanden
   daten/laeufe.json        letzte Läufe des Autopiloten (von hier fortgeschrieben)
-Umgebung (vom Workflow): HAT_IG_TOKEN, HAT_GH_PAT, HAT_STRIPE, LAUF_ERGEBNIS, LAUF_URL
+Umgebung (vom Workflow): HAT_IG_TOKEN, HAT_GH_PAT, HAT_STRIPE, HAT_KONTROLL, LAUF_ERGEBNIS, LAUF_URL
 """
 import csv
 import datetime as dt
@@ -50,7 +50,7 @@ def main(jetzt=None):
     log = lies_json(DATEN / "veroeffentlicht.json", {})
     kz = lies_csv(DATEN / "kennzahlen.csv")
     konto = lies_csv(DATEN / "konto.csv")
-    stripe = lies_json(DATEN / "stripe.json", None)
+    stripe_enc = lies_json(DATEN / "stripe.enc.json", None)
     laeufe = lies_json(DATEN / "laeufe.json", [])
 
     ergebnis = os.environ.get("LAUF_ERGEBNIS")
@@ -80,6 +80,7 @@ def main(jetzt=None):
             "instagram": os.environ.get("HAT_IG_TOKEN") == "1",
             "selbstverlaengerung": os.environ.get("HAT_GH_PAT") == "1",
             "stripe": os.environ.get("HAT_STRIPE") == "1",
+            "kontrollschluessel": os.environ.get("HAT_KONTROLL") == "1",
         },
         "laeufe": laeufe[-10:],
         "vorrat": {
@@ -105,7 +106,8 @@ def main(jetzt=None):
                      "permalink": z.get("permalink")} for z in top],
             "stand": kz[0]["stand"] if kz else None,
         },
-        "stripe": stripe,
+        # Verkaufszahlen stehen bewusst NICHT hier (öffentlich lesbar), sondern verschlüsselt in stripe.enc.json
+        "stripe": {"verschluesselt": bool(stripe_enc), "stand": (stripe_enc or {}).get("stand")},
         "links": {"seite": SEITE, "instagram": "https://www.instagram.com/institutfursnichts/"},
     }
     DATEN.mkdir(exist_ok=True)

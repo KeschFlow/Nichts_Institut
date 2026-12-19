@@ -7,7 +7,10 @@ Fehlerbehandlung, Lauf-Limit, Kennzahlen, Token-Verlängerung, Stripe-Auswertung
 mit Markentrennung und den Statusbericht für die Kontrollseite.
 Arbeitet in einem Temp-Ordner; das Repo bleibt unverändert.
 """
+import contextlib
 import datetime as dt
+import io
+import subprocess
 import importlib
 import json
 import os
@@ -197,26 +200,53 @@ def main():
          "metadata": {}, "payment_link": SK.UNTERSTUETZUNG_LINK},
     ]
     os.environ.pop("STRIPE_READ_KEY", None)
-    pruefe(SK.main() == 0 and not (tmp / "daten" / "stripe.json").exists(), "Ohne Stripe-Schlüssel: übersprungen, kein Fehler")
+    geheim = Path(tempfile.mkdtemp())                     # entspricht $RUNNER_TEMP, außerhalb des Repos
+    os.environ["STRIPE_AUSGABE"] = str(geheim / "stripe.json")
+    pruefe(SK.main() == 0 and not (geheim / "stripe.json").exists(), "Ohne Stripe-Schlüssel: übersprungen, kein Fehler")
     os.environ["STRIPE_READ_KEY"] = "rk_test_x"
-    SK.main()
-    st = json.loads((tmp / "daten" / "stripe.json").read_text())
+    os.environ["STRIPE_AUSGABE"] = str(tmp / "daten" / "stripe.json")
+    pruefe(SK.main() == 1 and not (tmp / "daten" / "stripe.json").exists(),
+           "Schutz: Klartext-Verkaufszahlen werden NICHT ins Repo geschrieben")
+    os.environ["STRIPE_AUSGABE"] = str(geheim / "stripe.json")
+    puffer = io.StringIO()
+    with contextlib.redirect_stdout(puffer):
+        SK.main()
+    st = json.loads((geheim / "stripe.json").read_text())
     u, w = st["urkunde"], st["unterstuetzung"]
     pruefe(u["klicks"] == 3 and u["verkaeufe"] == 1 and u["umsatz_cent"] == 299 and u["nach_quelle"]["ig"] == {"klicks": 2, "verkaeufe": 1},
            "Urkunde: 3 Klicks, 1 Verkauf, 2,99 €, nach Herkunft getrennt")
     pruefe(w["zahlungen"] == 1 and w["umsatz_cent"] == 100 and "666" not in json.dumps(st),
            "Unterstützung gezählt, Eddie-Kalender NICHT erfasst (Markentrennung)")
+    pruefe(not any(ch.isdigit() for ch in puffer.getvalue()), "Öffentliches Protokoll enthält keine Verkaufszahlen")
+
+    # 9b Verschlüsselung (gleiches Verfahren wie die Kontrollseite)
+    mjs = QUELLE / "verschluesseln.mjs"
+    enc = tmp / "daten" / "stripe.enc.json"
+    pw = {**os.environ, "KONTROLL_SCHLUESSEL": "test-schluessel-1234567890"}
+    kurz = subprocess.run(["node", str(mjs), str(geheim / "stripe.json"), str(enc)],
+                          env={**os.environ, "KONTROLL_SCHLUESSEL": "zu-kurz"}, capture_output=True)
+    pruefe(kurz.returncode != 0 and not enc.exists(), "Zu kurzer Kontrollschlüssel: nichts geschrieben")
+    subprocess.run(["node", str(mjs), str(geheim / "stripe.json"), str(enc)], env=pw, check=True, capture_output=True)
+    roh = enc.read_text()
+    pruefe('"verkaeufe"' not in roh and "299" not in roh and "nach_quelle" not in roh, "stripe.enc.json enthält keinen Klartext")
+    auf = subprocess.run(["node", str(mjs), "--auf", str(enc)], env=pw, capture_output=True, text=True)
+    pruefe(auf.returncode == 0 and json.loads(auf.stdout) == st, "Mit richtigem Schlüssel exakt entschlüsselbar")
+    falsch = subprocess.run(["node", str(mjs), "--auf", str(enc)],
+                            env={**os.environ, "KONTROLL_SCHLUESSEL": "falscher-schluessel-123456"}, capture_output=True)
+    pruefe(falsch.returncode != 0, "Mit falschem Schlüssel nicht lesbar")
+    shutil.rmtree(geheim)
 
     # 10 Statusbericht
     import status_bauen as SB
     (tmp / "fahrplan.json").write_text(json.dumps({"beitraege": plan}), encoding="utf-8")
-    os.environ.update(HAT_IG_TOKEN="1", HAT_GH_PAT="0", HAT_STRIPE="1", LAUF_ERGEBNIS="success")
+    os.environ.update(HAT_IG_TOKEN="1", HAT_GH_PAT="0", HAT_STRIPE="1", HAT_KONTROLL="1", LAUF_ERGEBNIS="success")
     SB.main()
     sj = json.loads((tmp / "daten" / "status.json").read_text())
-    pruefe(sj["zugaenge"] == {"instagram": True, "selbstverlaengerung": False, "stripe": True}
-           and sj["stripe"]["urkunde"]["verkaeufe"] == 1 and sj["instagram"]["follower"] == 42
+    pruefe(sj["zugaenge"] == {"instagram": True, "selbstverlaengerung": False, "stripe": True, "kontrollschluessel": True}
+           and sj["stripe"]["verschluesselt"] is True and sj["instagram"]["follower"] == 42
            and sj["vorrat"]["kommend"] == 1 and sj["laeufe"][-1]["ergebnis"] == "success",
-           "status.json enthält Zugänge, Läufe, Vorrat, Instagram und Stripe")
+           "status.json enthält Zugänge, Läufe, Vorrat, Instagram und Stripe-Status")
+    pruefe("umsatz" not in json.dumps(sj) and "verkaeufe" not in json.dumps(sj), "status.json (öffentlich) enthält keine Verkaufszahlen")
 
     srv.shutdown()
     shutil.rmtree(tmp)

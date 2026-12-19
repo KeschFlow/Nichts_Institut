@@ -1,10 +1,11 @@
 {
- "erzeugt": "2026-12-19T00:51+01:00",
+ "erzeugt": "2026-12-19T01:02+01:00",
  "konto": "@institutfursnichts",
  "zugaenge": {
   "instagram": false,
   "selbstverlaengerung": false,
-  "stripe": false
+  "stripe": false,
+  "kontrollschluessel": false
  },
  "laeufe": [
   {
@@ -153,24 +154,8 @@
   "stand": null
  },
  "stripe": {
-  "stand": "2026-12-18T23:48:43+00:00",
-  "zeitraum_ab": "2026-10-01",
-  "urkunde": {
-   "klicks": 0,
-   "verkaeufe": 0,
-   "umsatz_cent": 0,
-   "nach_quelle": {},
-   "verkaufstage": []
-  },
-  "unterstuetzung": {
-   "aufrufe": 4,
-   "zahlungen": 1,
-   "umsatz_cent": 100,
-   "zahlungstage": [
-    "2026-10-14"
-   ]
-  },
-  "hinweis": "Erstbefüllung 18.12.2026 aus echten Stripe-Daten; ab Hinterlegung von STRIPE_READ_KEY täglich automatisch."
+  "verschluesselt": false,
+  "stand": null
  },
  "links": {
   "seite": "https://keschflow.github.io/Nichts_Institut/",

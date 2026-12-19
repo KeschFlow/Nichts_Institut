@@ -28,10 +28,12 @@ jobs:
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       STRIPE_READ_KEY: ${{ secrets.STRIPE_READ_KEY }}
+      KONTROLL_SCHLUESSEL: ${{ secrets.KONTROLL_SCHLUESSEL }}
       GH_TOKEN: ${{ github.token }}
       HAT_IG_TOKEN: ${{ secrets.IG_TOKEN != '' && '1' || '0' }}
       HAT_GH_PAT: ${{ secrets.GH_PAT != '' && '1' || '0' }}
       HAT_STRIPE: ${{ secrets.STRIPE_READ_KEY != '' && '1' || '0' }}
+      HAT_KONTROLL: ${{ secrets.KONTROLL_SCHLUESSEL != '' && '1' || '0' }}
       WARTUNG: ${{ github.event.schedule == '40 2 * * *' || inputs.aufgabe == 'wartung' || inputs.aufgabe == 'beides' }}
       POSTEN: ${{ github.event.schedule == '20 * * * *' || inputs.aufgabe == 'veroeffentlichen' || inputs.aufgabe == 'beides' }}
     steps:
@@ -81,11 +83,21 @@ jobs:
           cd social/autopilot
           python auswerten.py
 
-      - name: Stripe-Kennzahlen (Kauf-Klicks, Verkäufe, Unterstützungen)
-        if: env.WARTUNG == 'true' && env.STRIPE_READ_KEY != ''
+      # Verkaufszahlen gelangen nur verschlüsselt ins öffentliche Repo. Ohne Kontrollschlüssel wird
+      # Stripe gar nicht abgefragt, damit nie Klartext entsteht. Das Protokoll enthält keine Zahlen.
+      - name: Stripe-Kennzahlen (verschlüsselt)
+        if: env.WARTUNG == 'true' && env.STRIPE_READ_KEY != '' && env.KONTROLL_SCHLUESSEL != ''
+        env:
+          STRIPE_AUSGABE: ${{ runner.temp }}/stripe.json
         run: |
           cd social/autopilot
+          trap 'rm -f "$STRIPE_AUSGABE"' EXIT
           python stripe_kennzahlen.py
+          node verschluesseln.mjs "$STRIPE_AUSGABE" daten/stripe.enc.json
+
+      - name: Kontrollschlüssel fehlt (kein Fehler)
+        if: env.WARTUNG == 'true' && env.STRIPE_READ_KEY != '' && env.KONTROLL_SCHLUESSEL == ''
+        run: echo "::notice::KONTROLL_SCHLUESSEL fehlt – Stripe-Kennzahlen übersprungen, damit keine Verkaufszahlen öffentlich werden."
 
       - name: Status für die Kontrollseite
         if: always() && (env.WARTUNG == 'true' || env.IG_TOKEN != '')

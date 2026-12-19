@@ -1,4 +1,8 @@
-"""Kauf-Klicks, Verkäufe und Unterstützungen des Instituts aus Stripe → daten/stripe.json
+"""Kauf-Klicks, Verkäufe und Unterstützungen des Instituts aus Stripe → STRIPE_AUSGABE
+
+Die Klartextdatei liegt NUR im temporären Verzeichnis des Laufs ($RUNNER_TEMP), nie im Repo.
+Der Workflow verschlüsselt sie anschließend mit verschluesseln.mjs nach daten/stripe.enc.json
+und löscht den Klartext. Das Protokoll (öffentlich lesbar) enthält keine Zahlen.
 
 Zählt ausschließlich Vorgänge des Instituts fürs Nichts (Markentrennung):
   - Urkunde:        Checkout Sessions mit metadata.produkt = nichts-urkunde-v1
@@ -8,6 +12,7 @@ Andere Produkte desselben Stripe-Kontos werden verworfen und nicht gespeichert.
 Es werden keine Kundendaten gespeichert, nur Zähler, Beträge, Tage und Herkunft.
 
 Umgebung: STRIPE_READ_KEY  eingeschränkter Schlüssel, einziges Recht: Checkout Sessions = Lesen
+          STRIPE_AUSGABE   Zielpfad der Klartextdatei (Standard: $RUNNER_TEMP/stripe.json)
           STRIPE_BASIS     optional (Tests)
 Exitcodes: 0 ok oder übersprungen (kein Schlüssel) · 1 Fehler
 """
@@ -21,7 +26,6 @@ import urllib.request
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
-DATEN = HIER / "daten"
 BASIS = os.environ.get("STRIPE_BASIS", "https://api.stripe.com").rstrip("/")
 PRODUKT = "nichts-urkunde-v1"
 UNTERSTUETZUNG_LINK = "plink_1UQHBDA2B4kHryh7VYOfxhlg"
@@ -91,11 +95,19 @@ def main():
         print(f"Stripe-Fehler {e.code}: {e.read().decode(errors='replace')[:300]}")
         return 1
     erg = auswerten(alle, unt)
-    DATEN.mkdir(exist_ok=True)
-    (DATEN / "stripe.json").write_text(json.dumps(erg, ensure_ascii=False, indent=1), encoding="utf-8")
-    u, s = erg["urkunde"], erg["unterstuetzung"]
-    print(f"Urkunde: {u['klicks']} Klicks, {u['verkaeufe']} Verkäufe · Unterstützung: {s['zahlungen']} von {s['aufrufe']}")
+    ziel = ausgabe()
+    gesperrt = [HIER] + ([Path(os.environ["GITHUB_WORKSPACE"]).resolve()] if os.environ.get("GITHUB_WORKSPACE") else [])
+    if any(g == ziel or g in ziel.parents for g in gesperrt):
+        print("Abbruch: Klartext-Verkaufszahlen dürfen nicht ins Repo geschrieben werden.")
+        return 1
+    ziel.write_text(json.dumps(erg, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Stripe-Kennzahlen erfasst (Zahlen werden nicht protokolliert).")
     return 0
+
+
+def ausgabe():
+    standard = Path(os.environ.get("RUNNER_TEMP") or "/tmp") / "stripe.json"
+    return Path(os.environ.get("STRIPE_AUSGABE") or standard).resolve()
 
 
 if __name__ == "__main__":
