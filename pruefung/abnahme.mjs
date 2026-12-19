@@ -40,8 +40,9 @@ const PRUEF = {
     for (const [name, geraet] of [["desktop", { viewport: { width: 1366, height: 900 } }], ["mobil", devices["iPhone 13"]]]) {
       const { ctx, page, fehler, antwort } = await seite(browser, geraet);
       ok(antwort.status() === 200, `${name}: Startseite lädt (HTTP 200)`, antwort.status());
+      await page.screenshot({ path: path.join(DIR, `website_${name}.png`), fullPage: false });
       const h1 = page.locator("h1").first();
-      ok(await h1.isVisible() && (await h1.innerText()).includes("nichts"), `${name}: Überschrift sichtbar`);
+      ok(await h1.isVisible() && (await h1.innerText()).replace(/\s+/g, " ").includes("Wir machen nichts. Aber richtig."), `${name}: Überschrift „Wir machen nichts. Aber richtig.“ sichtbar`);
       const ueberlauf = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       ok(ueberlauf <= 1, `${name}: kein horizontales Überlaufen`, { ueberlauf });
       const ziele = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")).filter((h) => h.length > 1));
@@ -60,7 +61,6 @@ const PRUEF = {
         const r = await ctx.request.get(l);
         ok(r.status() === 200, `${name}: interner Link erreichbar ${l.replace(URL_, "/")}`, r.status());
       }
-      await page.screenshot({ path: path.join(DIR, `website_${name}.png`), fullPage: false });
       ok(fehler.length === 0, `${name}: keine Konsolen-, Seiten- oder Ladefehler`, fehler);
       await ctx.close();
     }

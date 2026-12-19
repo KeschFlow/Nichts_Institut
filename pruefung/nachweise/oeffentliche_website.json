@@ -1,7 +1,7 @@
 {
   "funktion": "oeffentliche_website",
   "url": "https://keschflow.github.io/Nichts_Institut/",
-  "zeit": "2026-12-19T04:20:24.423Z",
+  "zeit": "2026-12-19T04:22:03.378Z",
   "pruefungen": [
     {
       "ok": true,
@@ -24,7 +24,7 @@
     },
     {
       "ok": true,
-      "text": "desktop: Überschrift sichtbar"
+      "text": "desktop: Überschrift „Wir machen nichts. Aber richtig.“ sichtbar"
     },
     {
       "ok": true,
@@ -60,7 +60,7 @@
     },
     {
       "ok": true,
-      "text": "mobil: Überschrift sichtbar"
+      "text": "mobil: Überschrift „Wir machen nichts. Aber richtig.“ sichtbar"
     },
     {
       "ok": true,

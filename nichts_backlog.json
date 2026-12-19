@@ -3,10 +3,41 @@
   "live_url": "https://keschflow.github.io/Nichts_Institut/",
   "pruefskript": "pruefung/abnahme.mjs",
   "funktionen": [
-    {"id": "oeffentliche_website", "kriterien": "Startseite lädt, Navigation (Sprungziele) funktioniert, mobile Darstellung ohne horizontales Überlaufen, keine Konsolen-/Seitenfehler, Pages-Build erfolgreich", "status": "failing", "nachweise": []},
-    {"id": "kostenloser_bescheid", "kriterien": "Formular vorhanden, Eingabe möglich, Bescheid wird generiert und angezeigt", "status": "failing", "nachweise": []},
-    {"id": "download", "kriterien": "Echter Datei-Download, Datei gültig (Format-Signatur) und nicht leer", "status": "failing", "nachweise": []},
-    {"id": "teilen_funktionen", "kriterien": "Share- und Link-Funktionen liefern Inhalte mit gültigem, erreichbarem Ziel", "status": "failing", "nachweise": []},
-    {"id": "verkauf_personalisierte_urkunde", "kriterien": "Checkout, Personalisierung und Auslieferung im Stripe-Testmodus vollständig geprüft, keine echten Abbuchungen", "status": "failing", "nachweise": []}
+    {
+      "id": "oeffentliche_website",
+      "kriterien": "Startseite lädt, Navigation (Sprungziele) funktioniert, mobile Darstellung ohne horizontales Überlaufen, keine Konsolen-/Seitenfehler, Pages-Build erfolgreich",
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/oeffentliche_website.json",
+        "pruefung/nachweise/website_desktop.png",
+        "pruefung/nachweise/website_mobil.png"
+      ],
+      "notiz": "16/16 im echten Chromium gegen Live-Seite (Desktop + iPhone 13): HTTP 200, Überschrift, kein Überlauf, beide Sprungziele angeklickt, 0 Konsolen-/Lade-/HTTP-Fehler, Pages-Build erfolgreich, Live = gebauter Stand. Unabhängige Abnahme: BESTANDEN. Nicht geprüft (Proxy dieser Sitzung): Erreichbarkeit der externen Impressum-/Datenschutz-Links.",
+      "geprueft": "2026-12-19T04:22:26+00:00"
+    },
+    {
+      "id": "kostenloser_bescheid",
+      "kriterien": "Formular vorhanden, Eingabe möglich, Bescheid wird generiert und angezeigt",
+      "status": "failing",
+      "nachweise": []
+    },
+    {
+      "id": "download",
+      "kriterien": "Echter Datei-Download, Datei gültig (Format-Signatur) und nicht leer",
+      "status": "failing",
+      "nachweise": []
+    },
+    {
+      "id": "teilen_funktionen",
+      "kriterien": "Share- und Link-Funktionen liefern Inhalte mit gültigem, erreichbarem Ziel",
+      "status": "failing",
+      "nachweise": []
+    },
+    {
+      "id": "verkauf_personalisierte_urkunde",
+      "kriterien": "Checkout, Personalisierung und Auslieferung im Stripe-Testmodus vollständig geprüft, keine echten Abbuchungen",
+      "status": "failing",
+      "nachweise": []
+    }
   ]
 }
