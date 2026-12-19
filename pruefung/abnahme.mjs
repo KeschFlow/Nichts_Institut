@@ -76,7 +76,8 @@ const PRUEF = {
     ok(new RegExp(`^Aktenzeichen N-${heute}-0001$`).test(nr), "Generierung: Aktenzeichen mit heutigem Amtstag", nr);
     ok((await page.locator("#case-topic").innerText()) === "Heute vertage ich: den Abwasch <b>sofort</b>", "Anzeige: Eingabe erscheint im Bescheid (als Text, kein HTML)");
     const h = await page.locator("#case-heading").innerText(), body = await page.locator("#case-body").innerText();
-    ok(h.length > 3 && !h.includes("Dein Antrag fehlt") && body.length > 10, "Anzeige: Amtsspruch und Begründung erzeugt", h);
+    const paar = await page.evaluate(() => { const h = document.getElementById("case-heading").textContent, b = document.getElementById("case-body").textContent; return officialLines.some((l) => l[0] === h && l[1] === b); });
+    ok(paar && body.length > 10, "Anzeige: Amtsspruch und Begründung sind ein Paar aus dem hinterlegten Katalog", h);
     ok((await page.locator("#case-stamp").innerText()) === "BEARBEITUNG ERFOLGREICH VERMIEDEN", "Anzeige: Stempel gesetzt");
     ok(await page.locator("#certificate").isVisible(), "Anzeige: Bescheid sichtbar");
     ok(await page.locator("#download-case").isEnabled() && await page.locator("#share-case").isEnabled(), "Nach dem Antrag: Teilen/Download freigegeben");

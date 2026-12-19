@@ -1,3 +1,4 @@
 # Fortschritt Backlog-Abnahme Nichts_Institut
 
 - 2026-12-19T04:22:26+00:00 oeffentliche_website: passing – 16/16 im echten Chromium gegen Live-Seite (Desktop + iPhone 13): HTTP 200, Überschrift, kein Überlauf, beide Sprungziele angeklickt, 0 Konsolen-/Lade-/HTTP-Fehler, Pages-Build erfolgreich, Live = gebauter Stand. Unabhängige Abnahme: BESTANDEN. Nicht geprüft (Proxy dieser Sitzung): Erreichbarkeit der externen Impressum-/Datenschutz-Links.
+- 2026-12-19T04:24:05+00:00 kostenloser_bescheid: passing – 14/14 im echten Chromium (iPhone 13) gegen Live-Seite: Formular sichtbar, Eingabe/Schnellauswahl/leere Eingabe, Aktenzeichen mit heutigem Amtstag und Laufnummer, Amtsspruch aus Katalog, Eingabe nur als Text (kein HTML), Stempel, Zähler lokal persistent, 0 Fehler. Unabhängige Abnahme: BESTANDEN.

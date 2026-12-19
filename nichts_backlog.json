@@ -18,8 +18,13 @@
     {
       "id": "kostenloser_bescheid",
       "kriterien": "Formular vorhanden, Eingabe möglich, Bescheid wird generiert und angezeigt",
-      "status": "failing",
-      "nachweise": []
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/kostenloser_bescheid.json",
+        "pruefung/nachweise/bescheid_anzeige.png"
+      ],
+      "notiz": "14/14 im echten Chromium (iPhone 13) gegen Live-Seite: Formular sichtbar, Eingabe/Schnellauswahl/leere Eingabe, Aktenzeichen mit heutigem Amtstag und Laufnummer, Amtsspruch aus Katalog, Eingabe nur als Text (kein HTML), Stempel, Zähler lokal persistent, 0 Fehler. Unabhängige Abnahme: BESTANDEN.",
+      "geprueft": "2026-12-19T04:24:05+00:00"
     },
     {
       "id": "download",
