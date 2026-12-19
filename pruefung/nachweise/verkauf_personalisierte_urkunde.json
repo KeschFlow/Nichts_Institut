@@ -1,13 +1,46 @@
 {
   "funktion": "verkauf_personalisierte_urkunde",
   "url": "https://keschflow.github.io/Nichts_Institut/",
-  "zeit": "2026-12-19T04:30:43.712Z",
+  "zeit": "2026-12-19T14:46:25.774Z",
   "pruefungen": [
     {
-      "ok": false,
+      "ok": true,
       "text": "Checkout im Testmodus (Sandbox) angelegt",
-      "info": "Keine Stripe-Sandbox für den Hub freigegeben"
+      "info": "cs_test_a01O"
+    },
+    {
+      "ok": true,
+      "text": "Ohne Zahlung: keine Auslieferung (402)"
+    },
+    {
+      "ok": true,
+      "text": "Erzwungene Auslieferung ohne Zahlung: abgelehnt (402)"
+    },
+    {
+      "ok": true,
+      "text": "Stripe-Bezahlseite: Produkt und 2,99 € (in Euro bezahlt)"
+    },
+    {
+      "ok": true,
+      "text": "Nach Testzahlung: Rücksprung von Stripe, Zahlung serverseitig bestätigt"
+    },
+    {
+      "ok": true,
+      "text": "Auslieferung: gültiges PDF per Download",
+      "info": {
+        "bytes": 2892,
+        "datei": "Nichtstun-Urkunde-U-20261219-ZZITEI.pdf",
+        "url": "https://keschflow-connector-hub.keschflow.workers.dev/p/nichts-urkunde/fertig?se"
+      }
+    },
+    {
+      "ok": true,
+      "text": "Personalisierung: Name steht in der Urkunde"
+    },
+    {
+      "ok": true,
+      "text": "Zweite Urkunde auf anderen Namen verweigert (403)"
     }
   ],
-  "bestanden": false
+  "bestanden": true
 }

@@ -1,6 +1,6 @@
 # Blocker
 
-## verkauf_personalisierte_urkunde – blockiert (persönliche Freigabe nötig)
+## verkauf_personalisierte_urkunde – GELÖST 2026-12-19 (Sandbox-Schlüssel hinterlegt, Abnahme 8/8 bestanden)
 
 Stand 2026-12-19 04:29 UTC. Geprüft über den KeschFlow Connector Hub (Agent claude, Stripe-Verbindung „EddieKeschflow“).
 

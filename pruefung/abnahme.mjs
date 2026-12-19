@@ -213,26 +213,48 @@ const PRUEF = {
     ok((await fetch(HUB + "/p/nichts-urkunde/fertig", { method: "POST", body: new URLSearchParams({ session_id: tk.id, name: "Erzwungen" }) })).status === 402, "Erzwungene Auslieferung ohne Zahlung: abgelehnt (402)");
     const ctx = await browser.newContext({ locale: "de-DE", acceptDownloads: true });
     const page = await ctx.newPage();
-    await page.goto(tk.url, { waitUntil: "networkidle", timeout: 60000 });
+    await page.goto(tk.url, { waitUntil: "load", timeout: 60000 });
+    // Stripe Checkout rendert Formularfelder in eingebetteten Frames → Feld in allen Frames suchen.
+    const feld = async (sel, ms = 60000) => {
+      const ende = Date.now() + ms;
+      while (Date.now() < ende) {
+        for (const f of page.frames()) { const l = f.locator(sel); if (await l.count().catch(() => 0)) return l.first(); }
+        await page.waitForTimeout(500);
+      }
+      throw new Error("Feld fehlt: " + sel);
+    };
+    // Stripe rechnet für Besucher außerhalb der Eurozone automatisch um (Testrechner steht in den USA) → in Euro bezahlen.
+    await (await feld("text=/2,99\\s*€/")).click();
+    await page.waitForTimeout(2500);
     const t = await page.locator("body").innerText();
-    ok(/2,99\s*€/.test(t) && t.includes("Nichtstun-Urkunde"), "Stripe-Bezahlseite: Produkt und 2,99 €");
-    await page.fill("#email", "test@example.com");
-    const karte = page.locator("[data-testid='card-accordion-item-button']");
-    if (await karte.count()) await karte.click();
-    await page.fill("#cardNumber", "4242424242424242");
-    await page.fill("#cardExpiry", "12 / 34");
-    await page.fill("#cardCvc", "123");
-    await page.fill("#billingName", "Test Person");
-    const plz = page.locator("#billingPostalCode");
-    if (await plz.count() && await plz.isVisible()) await plz.fill("10115");
-    await page.locator(".SubmitButton, button[type=submit]").first().click();
-    await page.waitForURL(HUB + "/p/nichts-urkunde/fertig**", { timeout: 90000 });
-    ok((await page.locator("body").innerText()).includes("Zahlung bestätigt"), "Nach Testzahlung: Zahlung serverseitig bestätigt");
-    await page.fill("input[name=name]", "Testperson Abnahme");
-    const [antwort] = await Promise.all([page.waitForResponse((x) => x.url().endsWith("/p/nichts-urkunde/fertig") && x.request().method() === "POST"), page.click("button")]);
-    const pdf = await antwort.body();
-    fs.writeFileSync(path.join(DIR, "urkunde_testkauf.pdf"), pdf);
-    ok(antwort.status() === 200 && antwort.headers()["content-type"] === "application/pdf" && pdf.subarray(0, 5).toString() === "%PDF-" && pdf.length > 1000, "Auslieferung: gültiges PDF", { bytes: pdf.length });
+    ok(/Nichtstun-Urkunde[\s\S]{0,200}2,99\s*€/.test(t), "Stripe-Bezahlseite: Produkt und 2,99 € (in Euro bezahlt)");
+    await (await feld("input[name=email]")).fill("test@example.com");
+    const karte = await feld("text=Karte");
+    if (!(await (await feld("input[name=number]", 3000).catch(() => null))?.isVisible?.())) await karte.click();
+    await (await feld("input[name=number]")).fill("4242424242424242");
+    await (await feld("input[name=expiry]")).fill("12 / 34");
+    await (await feld("input[name=cvc]")).fill("123");
+    await (await feld("input[name=name]")).fill("Test Person");
+    const plz = await feld("input[name=postalCode]", 3000).catch(() => null);
+    if (plz && await plz.isVisible()) await plz.fill("10115");
+    const link = await feld("input[name=linkOptIn]", 3000).catch(() => null);
+    if (link && await link.isChecked()) await link.click({ force: true });
+    await (await feld("button[type=submit], .SubmitButton")).click();
+    await page.waitForURL(HUB + "/p/nichts-urkunde/fertig**", { timeout: 90000, waitUntil: "domcontentloaded" });
+    // Rücksprung von Stripe erreicht. Die Stripe-Seite blockiert danach teils den Tab → Rücksprungadresse in frischem Tab öffnen.
+    const ruecksprung = page.url();
+    await page.close().catch(() => {});
+    const seite = await ctx.newPage();
+    await seite.goto(ruecksprung, { waitUntil: "load", timeout: 60000 });
+    await seite.screenshot({ path: path.join(DIR, "testkauf_bestaetigung.png") });
+    ok(ruecksprung.includes("session_id=" + tk.id) && (await seite.locator("body").innerText()).includes("Zahlung bestätigt"), "Nach Testzahlung: Rücksprung von Stripe, Zahlung serverseitig bestätigt");
+    await seite.fill("input[name=name]", "Testperson Abnahme");
+    // Headless-Chromium lädt PDFs herunter statt sie anzuzeigen (Hub sendet inline) → echten Browser-Download abfangen.
+    const [dl] = await Promise.all([seite.waitForEvent("download", { timeout: 60000 }), seite.click("button")]);
+    const ziel = path.join(DIR, "urkunde_testkauf.pdf");
+    await dl.saveAs(ziel);
+    const pdf = fs.readFileSync(ziel);
+    ok(dl.url().startsWith(HUB + "/p/nichts-urkunde/fertig") && /\.pdf$/i.test(dl.suggestedFilename()) && pdf.subarray(0, 5).toString() === "%PDF-" && pdf.length > 1000, "Auslieferung: gültiges PDF per Download", { bytes: pdf.length, datei: dl.suggestedFilename(), url: dl.url().slice(0, 80) });
     ok(pdf.toString("latin1").includes("Testperson Abnahme"), "Personalisierung: Name steht in der Urkunde");
     const zweit = await ctx.request.post(HUB + "/p/nichts-urkunde/fertig", { form: { session_id: tk.id, name: "Jemand Anders" } });
     ok(zweit.status() === 403, "Zweite Urkunde auf anderen Namen verweigert (403)");
