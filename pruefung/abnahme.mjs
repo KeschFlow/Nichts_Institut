@@ -200,6 +200,43 @@ const PRUEF = {
     const w = await fetch(href, { redirect: "follow" });
     ok(w.status === 200 && new URL(w.url).hostname.endsWith("whatsapp.com"), "WhatsApp-Ziel erreichbar (wa.me → WhatsApp)", { status: w.status, host: new URL(w.url).hostname });
   },
+  // Testmodus über die Stripe-Sandbox des Connector Hubs. Der Agenten-Schlüssel wird vom Netzwerk-Proxy
+  // dieser Umgebung eingesetzt (nie im Code). Bezahlt wird nur mit der Stripe-Testkarte → keine echte Abbuchung.
+  async verkauf_personalisierte_urkunde(browser) {
+    const HUB = "https://keschflow-connector-hub.keschflow.workers.dev";
+    const r = await fetch(HUB + "/p/nichts-urkunde/testkauf", { method: "POST", headers: { authorization: "Bearer proxy-injected" } });
+    const tk = await r.json().catch(() => ({}));
+    ok(r.status === 200 && /^cs_test_/.test(tk.id || "") && (tk.url || "").startsWith("https://checkout.stripe.com/"), "Checkout im Testmodus (Sandbox) angelegt", tk.fehler || (tk.id || "").slice(0, 12));
+    if (!tk.url) return;
+    ok((await fetch(HUB + "/p/nichts-urkunde/fertig?session_id=" + tk.id)).status === 402, "Ohne Zahlung: keine Auslieferung (402)");
+    ok((await fetch(HUB + "/p/nichts-urkunde/fertig", { method: "POST", body: new URLSearchParams({ session_id: tk.id, name: "Erzwungen" }) })).status === 402, "Erzwungene Auslieferung ohne Zahlung: abgelehnt (402)");
+    const ctx = await browser.newContext({ locale: "de-DE", acceptDownloads: true });
+    const page = await ctx.newPage();
+    await page.goto(tk.url, { waitUntil: "networkidle", timeout: 60000 });
+    const t = await page.locator("body").innerText();
+    ok(/2,99\s*€/.test(t) && t.includes("Nichtstun-Urkunde"), "Stripe-Bezahlseite: Produkt und 2,99 €");
+    await page.fill("#email", "test@example.com");
+    const karte = page.locator("[data-testid='card-accordion-item-button']");
+    if (await karte.count()) await karte.click();
+    await page.fill("#cardNumber", "4242424242424242");
+    await page.fill("#cardExpiry", "12 / 34");
+    await page.fill("#cardCvc", "123");
+    await page.fill("#billingName", "Test Person");
+    const plz = page.locator("#billingPostalCode");
+    if (await plz.count() && await plz.isVisible()) await plz.fill("10115");
+    await page.locator(".SubmitButton, button[type=submit]").first().click();
+    await page.waitForURL(HUB + "/p/nichts-urkunde/fertig**", { timeout: 90000 });
+    ok((await page.locator("body").innerText()).includes("Zahlung bestätigt"), "Nach Testzahlung: Zahlung serverseitig bestätigt");
+    await page.fill("input[name=name]", "Testperson Abnahme");
+    const [antwort] = await Promise.all([page.waitForResponse((x) => x.url().endsWith("/p/nichts-urkunde/fertig") && x.request().method() === "POST"), page.click("button")]);
+    const pdf = await antwort.body();
+    fs.writeFileSync(path.join(DIR, "urkunde_testkauf.pdf"), pdf);
+    ok(antwort.status() === 200 && antwort.headers()["content-type"] === "application/pdf" && pdf.subarray(0, 5).toString() === "%PDF-" && pdf.length > 1000, "Auslieferung: gültiges PDF", { bytes: pdf.length });
+    ok(pdf.toString("latin1").includes("Testperson Abnahme"), "Personalisierung: Name steht in der Urkunde");
+    const zweit = await ctx.request.post(HUB + "/p/nichts-urkunde/fertig", { form: { session_id: tk.id, name: "Jemand Anders" } });
+    ok(zweit.status() === 403, "Zweite Urkunde auf anderen Namen verweigert (403)");
+    await ctx.close();
+  },
 };
 
 if (!PRUEF[funktion]) { console.error("Unbekannte Funktion. Verfügbar: " + Object.keys(PRUEF).join(", ")); process.exit(2); }

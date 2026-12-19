@@ -1,0 +1,13 @@
+{
+  "funktion": "verkauf_personalisierte_urkunde",
+  "url": "https://keschflow.github.io/Nichts_Institut/",
+  "zeit": "2026-12-19T04:30:43.712Z",
+  "pruefungen": [
+    {
+      "ok": false,
+      "text": "Checkout im Testmodus (Sandbox) angelegt",
+      "info": "Keine Stripe-Sandbox für den Hub freigegeben"
+    }
+  ],
+  "bestanden": false
+}
