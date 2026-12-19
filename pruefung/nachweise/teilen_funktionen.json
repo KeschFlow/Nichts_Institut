@@ -1,7 +1,7 @@
 {
   "funktion": "teilen_funktionen",
   "url": "https://keschflow.github.io/Nichts_Institut/",
-  "zeit": "2026-12-19T04:27:08.911Z",
+  "zeit": "2026-12-19T04:28:47.403Z",
   "pruefungen": [
     {
       "ok": true,
@@ -51,6 +51,10 @@
     {
       "ok": true,
       "text": "Fallback Bescheid teilen: Bescheidtext + Link in der Zwischenablage"
+    },
+    {
+      "ok": true,
+      "text": "Fallback Meldung weiterleiten: Meldung + Link in der Zwischenablage"
     },
     {
       "ok": true,

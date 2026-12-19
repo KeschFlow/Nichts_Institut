@@ -187,6 +187,10 @@ const PRUEF = {
     await pb.locator("#share-case").click(); await pb.waitForTimeout(800);
     ab = await pb.evaluate(() => navigator.clipboard.readText());
     ok(ab.includes("Heute vertage ich: einfach alles") && ab.includes(ZIEL + "#bescheid"), "Fallback Bescheid teilen: Bescheidtext + Link in der Zwischenablage");
+    const mb = await pb.locator("#meldung-text").textContent();
+    await pb.locator("#meldung-teilen").click(); await pb.waitForTimeout(300);
+    ab = await pb.evaluate(() => navigator.clipboard.readText());
+    ok(ab.includes(mb) && ab.includes(ZIEL), "Fallback Meldung weiterleiten: Meldung + Link in der Zwischenablage");
     await ctxB.close();
     // D) Ziele erreichbar
     const r1 = await fetch(ZIEL);

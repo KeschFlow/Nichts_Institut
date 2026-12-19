@@ -41,8 +41,12 @@
     {
       "id": "teilen_funktionen",
       "kriterien": "Share- und Link-Funktionen liefern Inhalte mit gültigem, erreichbarem Ziel",
-      "status": "failing",
-      "nachweise": []
+      "status": "passing",
+      "nachweise": [
+        "pruefung/nachweise/teilen_funktionen.json"
+      ],
+      "notiz": "13/13 gegen Live-Seite: System-Teilen (aufgezeichnet) mit Link auf #bescheid, Bescheid als echtes PNG, Meldung mit Link; Zwischenablage-Fallback für alle drei; WhatsApp-Links (Seite/Bescheid) korrekt kodiert, noopener; Ziele erreichbar: Seite 200, og:image gültig, wa.me → api.whatsapp.com 200. Unabhängige Abnahme: BESTANDEN. Grenze: echtes Teilen-Menü eines Mobilgeräts nicht automatisierbar.",
+      "geprueft": "2026-12-19T04:28:53+00:00"
     },
     {
       "id": "verkauf_personalisierte_urkunde",
