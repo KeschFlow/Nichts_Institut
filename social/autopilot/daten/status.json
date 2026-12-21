@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-20T09:43+01:00",
+ "erzeugt": "2026-12-21T10:37+01:00",
  "konto": "@institutfursnichts",
  "zugaenge": {
   "instagram": false,
@@ -32,38 +32,29 @@
    "zeit": "2026-12-20T09:43+01:00",
    "ergebnis": "success",
    "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/50603354817"
+  },
+  {
+   "zeit": "2026-12-21T10:37+01:00",
+   "ergebnis": "success",
+   "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/50771715228"
   }
  ],
  "vorrat": {
   "gesamt": 756,
-  "kommend": 754,
-  "reels_kommend": 377,
-  "bilder_kommend": 377,
+  "kommend": 752,
+  "reels_kommend": 376,
+  "bilder_kommend": 376,
   "reicht_bis": "2027-12-31",
   "online_nachgewiesen": 0,
-  "vergangen_ohne_nachweis": 2,
+  "vergangen_ohne_nachweis": 4,
   "ohne_nachweis_letzte": [
    "IfN-20261219-R",
-   "IfN-20261219-B"
+   "IfN-20261219-B",
+   "IfN-20261220-R",
+   "IfN-20261220-B"
   ]
  },
  "naechste": [
-  {
-   "akte": "IfN-20261220-R",
-   "datum": "2026-12-20",
-   "zeit": "12:00",
-   "typ": "REEL",
-   "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2026/12/IfN-20261220-R.mp4",
-   "caption": "Amtliche Mitteilung N-002: Aufgrund fehlender Vorgänge verlängert sich die Bearbeitungszeit auf unbestimmte Zeit.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#satire #humor #büroalltag #institutfürsnichts\n\nAkte IfN-20261220-R"
-  },
-  {
-   "akte": "IfN-20261220-B",
-   "datum": "2026-12-20",
-   "zeit": "18:00",
-   "typ": "BILD",
-   "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2026/12/IfN-20261220-B.jpg",
-   "caption": "Heute vertage ich: die Diät.\nBescheid: IN ABLAGE P VERSENKT.\n\nWer muss diesen Bescheid sehen? Markier ihn.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#behördenhumor #satire #deutschland #institutfürsnichts\n\nAkte IfN-20261220-B"
-  },
   {
    "akte": "IfN-20261221-R",
    "datum": "2026-12-21",
@@ -159,6 +150,22 @@
    "typ": "BILD",
    "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2026/12/IfN-20261226-B.jpg",
    "caption": "Heute vertage ich: die Fenster putzen.\nBescheid: AUF UNBESTIMMTE ZEIT VERTAGT.\n\nWelcher Antrag liegt bei dir noch rum?\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#humor #montagsgefühl #nichtstun #institutfürsnichts\n\nAkte IfN-20261226-B"
+  },
+  {
+   "akte": "IfN-20261227-R",
+   "datum": "2026-12-27",
+   "zeit": "12:00",
+   "typ": "REEL",
+   "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2026/12/IfN-20261227-R.mp4",
+   "caption": "Amtliche Mitteilung N-017: Der Fünfjahresplan wurde auf zehn Jahre gestreckt. Die Planerfüllung bleibt bei null Prozent.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#behördenhumor #satire #deutschland #institutfürsnichts\n\nAkte IfN-20261227-R"
+  },
+  {
+   "akte": "IfN-20261227-B",
+   "datum": "2026-12-27",
+   "zeit": "18:00",
+   "typ": "BILD",
+   "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2026/12/IfN-20261227-B.jpg",
+   "caption": "Heute vertage ich: den Kleiderschrank ausmisten.\nBescheid: WIEDERVORLAGE: NIE.\n\nAmtlich bestätigt. Du darfst jetzt aufhören.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#satire #nichtstun #bürokratie #institutfürsnichts\n\nAkte IfN-20261227-B"
   }
  ],
  "instagram": {
