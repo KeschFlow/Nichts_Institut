@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-28T11:22+01:00",
+ "erzeugt": "2026-12-29T10:59+01:00",
  "konto": "@institutfursnichts",
  "zugaenge": {
   "instagram": false,
@@ -8,11 +8,6 @@
   "kontrollschluessel": true
  },
  "laeufe": [
-  {
-   "zeit": "2026-12-19T09:32+01:00",
-   "ergebnis": "success",
-   "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/50465682872"
-  },
   {
    "zeit": "2026-12-20T09:43+01:00",
    "ergebnis": "success",
@@ -57,41 +52,30 @@
    "zeit": "2026-12-28T11:22+01:00",
    "ergebnis": "success",
    "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/52274678336"
+  },
+  {
+   "zeit": "2026-12-29T10:59+01:00",
+   "ergebnis": "success",
+   "url": "https://github.com/KeschFlow/Nichts_Institut/actions/runs/52496197219"
   }
  ],
  "vorrat": {
   "gesamt": 756,
-  "kommend": 738,
-  "reels_kommend": 369,
-  "bilder_kommend": 369,
+  "kommend": 736,
+  "reels_kommend": 368,
+  "bilder_kommend": 368,
   "reicht_bis": "2027-12-31",
   "online_nachgewiesen": 0,
-  "vergangen_ohne_nachweis": 18,
+  "vergangen_ohne_nachweis": 20,
   "ohne_nachweis_letzte": [
-   "ALT-20261225-B",
-   "IfN-20261226-R",
    "IfN-20261226-B",
    "IfN-20261227-R",
-   "IfN-20261227-B"
+   "IfN-20261227-B",
+   "IfN-20261228-R",
+   "ALT-20261228-B"
   ]
  },
  "naechste": [
-  {
-   "akte": "IfN-20261228-R",
-   "datum": "2026-12-28",
-   "zeit": "12:00",
-   "typ": "REEL",
-   "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2026/12/IfN-20261228-R.mp4",
-   "caption": "Amtliche Mitteilung N-018: Das Kombinat meldet einen neuen Rekord: 24 Stunden ohne besondere Vorkommnisse.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#humor #montagsgefühl #nichtstun #institutfürsnichts\n\nAkte IfN-20261228-R"
-  },
-  {
-   "akte": "ALT-20261228-B",
-   "datum": "2026-12-28",
-   "zeit": "18:00",
-   "typ": "BILD",
-   "url": "https://keschflow.github.io/Nichts_Institut/social/04_N-013.jpg",
-   "caption": "Amtliche Mitteilung N-013: Die Warteschlange ist leer. Bitte ziehen Sie trotzdem eine Nummer.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#satire #nichtstun #bürokratie #institutfürsnichts"
-  },
   {
    "akte": "IfN-20261229-R",
    "datum": "2026-12-29",
@@ -187,6 +171,22 @@
    "typ": "BILD",
    "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2027/01/IfN-20270103-B.jpg",
    "caption": "Heute vertage ich: die Wäsche zusammenlegen.\nBescheid: ERLEDIGUNG UNTERSAGT.\n\nSchick das jemandem, der es heute braucht.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#nichtstun #prokrastination #satire #institutfürsnichts\n\nAkte IfN-20270103-B"
+  },
+  {
+   "akte": "IfN-20270104-R",
+   "datum": "2027-01-04",
+   "zeit": "12:00",
+   "typ": "REEL",
+   "url": "https://keschflow.github.io/Nichts_Institut/social/medien/2027/01/IfN-20270104-R.mp4",
+   "caption": "Amtliche Mitteilung N-140: Das Kombinat meldet den ersten Montag des Jahres als überstanden. Er wurde nicht genutzt.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#satire #humor #büroalltag #institutfürsnichts\n\nAkte IfN-20270104-R"
+  },
+  {
+   "akte": "ALT-20270104-B",
+   "datum": "2027-01-04",
+   "zeit": "18:00",
+   "typ": "BILD",
+   "url": "https://keschflow.github.io/Nichts_Institut/social/07_N-008.jpg",
+   "caption": "Amtliche Mitteilung N-008: Das Kombinat sucht Fachkräfte mit nachweislicher Erfahrung in konsequenter Untätigkeit.\nBewerbungen werden nicht bearbeitet.\n\n🔗 Kostenloser Nichtstun-Bescheid: Link in der Bio.\nSatire. Kein amtliches Dokument.\n\n#satire #nichtstun #bürokratie #institutfürsnichts"
   }
  ],
  "instagram": {
